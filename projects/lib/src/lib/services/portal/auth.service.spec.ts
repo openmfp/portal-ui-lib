@@ -258,7 +258,9 @@ describe('AuthService', () => {
         service.authEvents.pipe(take(3), toArray()),
       );
 
-      expectedEvents.forEach((event) => service.authEvent(event));
+      expectedEvents.forEach((event) => {
+        service.authEvent(event);
+      });
 
       const events = await eventsPromise;
       expect(events).toEqual(expectedEvents);

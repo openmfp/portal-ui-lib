@@ -2,14 +2,14 @@ import { LocalDevelopmentSettings, UserData } from '../models';
 import { UserSettingsValues } from './luigi-config/user-settings-config.service';
 import { MockedFunction } from 'vitest';
 
-type LocalStorageMock = {
+interface LocalStorageMock {
   getItem: MockedFunction<(key: string) => string | null>;
   setItem: MockedFunction<(key: string, value: string) => void>;
   removeItem: MockedFunction<(key: string) => void>;
   clear: MockedFunction<() => void>;
   key: MockedFunction<(index: number) => string | null>;
   length: number;
-};
+}
 
 const createLocalStorageMock = (): LocalStorageMock => ({
   getItem: vi.fn(),

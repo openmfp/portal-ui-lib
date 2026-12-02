@@ -5,8 +5,8 @@
     </div>
     <ui5-link
       class="explanation"
-      target="_blank"
       href="https://github.com/openmfp/portal-ui-lib/blob/main/docs/readme-nodes-configuration.md#feature-toggles"
+      target="_blank"
       >{{ texts.link }}</ui5-link
     >
   </div>
@@ -20,10 +20,10 @@
         id="input-new-toggle"
         placeholder="myToggle"
         [formControl]="newToggleControl"
-      ></ui5-input>
+      />
       <ui5-button
-        [disabled]="newToggleControl.invalid"
         design="Emphasized"
+        [disabled]="newToggleControl.invalid"
         (ui5Click)="addToggle()"
         >{{ texts.addButton }}</ui5-button
       >
@@ -34,11 +34,7 @@
   </div>
 
   <ui5-list class="toggle-list" [formGroup]="togglesForm">
-    @for (
-      toggle of togglesForm.controls | keyvalue;
-      track toggle.key;
-      let ind = $index
-    ) {
+    @for (toggle of togglesForm.controls | keyvalue; track toggle.key) {
       <ui5-li-custom>
         <div class="toggle-item">
           <span>
@@ -47,18 +43,18 @@
           <div class="toggle-item-buttons">
             @let isQueryParamFeature = queryParamsFeatures.includes(toggle.key);
             <ui5-switch
-              [tooltip]="isQueryParamFeature ? texts.tooltipQueryParam : ''"
-              [disabled]="isQueryParamFeature"
               [checked]="togglesForm.get(toggle.key)!.value"
-              (ui5Change)="onToggleChange(toggle.key)"
-            ></ui5-switch>
-            <ui5-button
-              [tooltip]="isQueryParamFeature ? texts.tooltipQueryParam : ''"
               [disabled]="isQueryParamFeature"
-              (ui5Click)="onItemDelete(toggle.key)"
+              [tooltip]="isQueryParamFeature ? texts.tooltipQueryParam : ''"
+              (ui5Change)="onToggleChange(toggle.key)"
+            />
+            <ui5-button
               design="Transparent"
               icon="decline"
-            ></ui5-button>
+              [disabled]="isQueryParamFeature"
+              [tooltip]="isQueryParamFeature ? texts.tooltipQueryParam : ''"
+              (ui5Click)="onItemDelete(toggle.key)"
+            />
           </div>
         </div>
       </ui5-li-custom>

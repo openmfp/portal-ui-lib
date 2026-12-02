@@ -456,7 +456,7 @@ describe('LocalConfigurationServiceImpl', () => {
     });
   });
 
-  describe('Local development ', () => {
+  describe('Local development', () => {
     let mockQuerySelector: any;
     let mockCreateElement: any;
     let originalQuerySelector: any;

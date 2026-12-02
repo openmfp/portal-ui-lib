@@ -67,7 +67,9 @@ describe('CustomReuseStrategy', () => {
     it('should not throw when called', () => {
       const route = {} as ActivatedRouteSnapshot;
       const handle = {} as DetachedRouteHandle;
-      expect(() => strategy.store(route, handle)).not.toThrow();
+      expect(() => {
+        strategy.store(route, handle);
+      }).not.toThrow();
     });
   });
 

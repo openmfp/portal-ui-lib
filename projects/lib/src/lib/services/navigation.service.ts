@@ -11,7 +11,7 @@ import { filter } from 'rxjs/operators';
   providedIn: 'root',
 })
 export class NavigationService {
-  private lastUrl: string = '/';
+  private lastUrl = '/';
 
   constructor(
     private router: Router,

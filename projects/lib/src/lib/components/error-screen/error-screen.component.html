@@ -1,11 +1,11 @@
 <div class="fd-page">
-  <link rel="stylesheet" href="/fundamental-styles/fundamental-styles.css" />
+  <link href="/fundamental-styles/fundamental-styles.css" rel="stylesheet" />
   <div class="fd-page__content">
     <div class="fd-container fd-container--centered">
       <div class="content">
         <span
-          [class]="'error-screen-icon ' + icon()"
           data-e2e="error-icon"
+          [class]="'error-screen-icon ' + icon()"
         ></span>
 
         <div class="info" data-e2e="error-title">{{ title() }}</div>
@@ -14,8 +14,8 @@
         @if (code() || message()) {
           <details
             class="error-details"
-            [attr.open]="expandedByDefault() ? '' : null"
             data-e2e="error-details"
+            [attr.open]="expandedByDefault() ? '' : null"
           >
             <summary data-e2e="error-details-toggle">
               {{ errorDetailsLabel() }}
@@ -32,8 +32,8 @@
         <p class="fd-has-text-align-center">
           <button
             class="fd-button fd-button--action-bar fd-button--l"
-            (click)="goHome()"
             data-e2e="error-go-home-button"
+            (click)="goHome()"
           >
             {{ buttonText() }}
           </button>

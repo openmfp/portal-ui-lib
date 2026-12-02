@@ -5,9 +5,9 @@
     } @else {
       <ui5-icon
         class="no-vpn-icon"
-        name="disconnected"
         data-e2e="no-vpn-icon"
-      ></ui5-icon>
+        name="disconnected"
+      />
     }
 
     <div class="info" data-e2e="no-vpn-title">{{ texts().title }}</div>
@@ -16,9 +16,9 @@
     </div>
 
     <ui5-button
+      data-e2e="no-vpn-retry-button"
       design="Emphasized"
       (click)="retry()"
-      data-e2e="no-vpn-retry-button"
     >
       {{ texts().retryButton }}
     </ui5-button>

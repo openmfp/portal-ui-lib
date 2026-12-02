@@ -9,9 +9,9 @@ export class I18nService {
   private envConfigService = inject(EnvConfigService);
   private luigiCoreService = inject(LuigiCoreService);
 
-  fallbackLanguage: string = 'en';
+  fallbackLanguage = 'en';
   translationTable: any = {};
-  currentLanguage: string = '';
+  currentLanguage = '';
 
   afterInit() {
     this.currentLanguage = this.luigiCoreService.i18n().getCurrentLocale();

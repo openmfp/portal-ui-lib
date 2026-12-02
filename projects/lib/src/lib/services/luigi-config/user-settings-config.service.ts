@@ -62,7 +62,7 @@ export class UserSettingsConfigService {
     this.versionsConfig = await this.readDependenciesVersions();
     const envConfig = await this.envConfigService.getEnvConfig();
 
-    let coreGroups = await this.getCoreUserSettingsGroups();
+    const coreGroups = await this.getCoreUserSettingsGroups();
 
     return {
       userSettingsProfileMenuEntry: {

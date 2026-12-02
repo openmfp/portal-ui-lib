@@ -13,9 +13,9 @@ import {
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
-  templateUrl: './logout.component.html',
-  styleUrls: ['./logout.component.scss'],
   standalone: true,
+  templateUrl: './logout.component.html',
+  styleUrl: './logout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LogoutComponent implements OnInit {

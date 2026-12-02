@@ -3,9 +3,7 @@ import { CustomMessageListener } from './custom-message-listener';
 import { ReloadLuigiConfigListener } from './custom-message-listeners/reload-luigi-config.listener';
 import { Inject, Injectable, Optional } from '@angular/core';
 
-export interface MessageListener {
-  (msg: any, mf: any, mfNodes: any): void;
-}
+export type MessageListener = (msg: any, mf: any, mfNodes: any) => void;
 
 export interface MessageListeners {
   customMessagesListeners: Record<string, MessageListener>;

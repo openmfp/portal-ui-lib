@@ -195,8 +195,8 @@ export interface LuigiNode extends PortalLuigiNodeExtensions {
   };
   children?:
     | LuigiNode[]
-    | { (context?: any): Promise<LuigiNode[]> }
-    | { (context?: any): LuigiNode[] };
+    | ((context?: any) => Promise<LuigiNode[]>)
+    | ((context?: any) => LuigiNode[]);
   titleResolver?: any;
   globalNav?: boolean;
   parent?: LuigiNode;

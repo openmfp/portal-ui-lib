@@ -2,6 +2,7 @@ import { KeyValuePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  OnInit,
   ViewEncapsulation,
   computed,
   effect,
@@ -38,12 +39,12 @@ import { I18nService, featureToggleLocalStorage } from '@openmfp/portal-ui-lib';
     ListItemCustom,
     Link,
   ],
-  encapsulation: ViewEncapsulation.ShadowDom,
   templateUrl: './feature-toggle.component.html',
   styleUrl: './feature-toggle.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.ShadowDom,
 })
-export class FeatureToggleComponent {
+export class FeatureToggleComponent implements OnInit {
   private i18nService = inject(I18nService);
 
   public context = input.required<any>();
@@ -75,7 +76,7 @@ export class FeatureToggleComponent {
     const featureToggleSettings = featureToggleLocalStorage.read();
     this.LuigiClient()
       .getActiveFeatureToggles()
-      .forEach((ft: String) => {
+      .forEach((ft) => {
         const featureToggle = ft.toString();
         if (!featureToggleSettings[featureToggle]) {
           featureToggleSettings[featureToggle] = true;

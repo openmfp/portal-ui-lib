@@ -26,7 +26,7 @@ describe('NodesProcessingService', () => {
   let luigiCoreService: LuigiCoreService;
   let configService: ConfigService;
   let nodeContextProcessingService: NodeContextProcessingService;
-  let customGlobalNodesService = { getCustomGlobalNodes: vi.fn() } as any;
+  const customGlobalNodesService = { getCustomGlobalNodes: vi.fn() } as any;
   let vpnService: VPNService;
   const entityName = 'myentity';
 

@@ -8,9 +8,9 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
-  templateUrl: './error-screen.component.html',
-  styleUrls: ['./error-screen.component.scss'],
   standalone: true,
+  templateUrl: './error-screen.component.html',
+  styleUrl: './error-screen.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ErrorScreenComponent implements OnInit {
