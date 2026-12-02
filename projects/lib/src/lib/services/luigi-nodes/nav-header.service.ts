@@ -17,7 +17,7 @@ export class NavHeaderService {
       entityNode.navHeader.renderer = (
         containerElement: HTMLElement,
         nodeItem: LuigiNode,
-        clickHandler: Function,
+        clickHandler: (...args: any[]) => any,
         navHeader: NavHeader,
       ) => {
         if (!containerElement || !navHeader?.label) {

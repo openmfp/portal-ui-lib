@@ -195,8 +195,8 @@ export interface LuigiNode extends PortalLuigiNodeExtensions {
   };
   children?:
     | LuigiNode[]
-    | { (context?: any): Promise<LuigiNode[]> }
-    | { (context?: any): LuigiNode[] };
+    | ((context?: any) => Promise<LuigiNode[]>)
+    | ((context?: any) => LuigiNode[]);
   titleResolver?: any;
   globalNav?: boolean;
   parent?: LuigiNode;
@@ -207,7 +207,7 @@ export interface NavHeader {
   type?: string;
   icon?: string;
   useTitleResolver?: boolean;
-  renderer?: Function;
+  renderer?: (...args: any[]) => any;
   context?: Record<string, any>;
   showUpLink?: boolean;
 }

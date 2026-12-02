@@ -10,8 +10,9 @@ import { RoutingConfigServiceImpl } from '../../services/luigi-config/routing-co
 import { Component, OnInit, inject } from '@angular/core';
 
 @Component({
-  template: '',
+  selector: 'app-luigi',
   standalone: true,
+  template: '',
 })
 export class LuigiComponent implements OnInit {
   private lifecycleHooksConfigService = inject(LifecycleHooksConfigService);

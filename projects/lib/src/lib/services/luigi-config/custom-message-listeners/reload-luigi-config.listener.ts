@@ -24,8 +24,8 @@ export class ReloadLuigiConfigListener implements CustomMessageListener {
 
   async onCustomMessageReceived(
     customMessage: ReloadLuigiConfigMessage,
-    mfObject: any,
-    mfNodesObject: any,
+    _mfObject: any,
+    _mfNodesObject: any,
   ): Promise<void> {
     console.debug(
       `Reloading Luigi config from ${customMessage.origin}, action: ${customMessage.action}

@@ -150,7 +150,7 @@ describe('I18nService', () => {
     expect(i18nService.translationTable).toEqual({ en: data });
   });
 
-  it('addTranlsationFile', () => {
+  it('addTranslationFile ignores data without a locale', () => {
     const data = {
       test: 'test',
       tets: 'tets',
@@ -243,7 +243,7 @@ describe('I18nService', () => {
     expect(result).toEqual('some test key');
   });
 
-  it('getTranslationAsync with fallback language', async () => {
+  it('getTranslationAsync with fallback language from the translation table', async () => {
     i18nService.fallbackLanguage = 'en';
     i18nService.translationTable = {
       en: {

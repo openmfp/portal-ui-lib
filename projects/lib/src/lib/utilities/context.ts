@@ -15,7 +15,7 @@ export const computeDynamicFetchContext = (
   entityNode: LuigiNode,
   ctx: any,
 ): Map<string, Record<string, string>> => {
-  const contextForEntityConfig: Map<string, Record<string, string>> = new Map();
+  const contextForEntityConfig = new Map<string, Record<string, string>>();
 
   function addToAll(key: string, value: string) {
     contextForEntityConfig.forEach((record) => {

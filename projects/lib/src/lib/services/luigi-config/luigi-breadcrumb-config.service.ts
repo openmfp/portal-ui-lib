@@ -1,6 +1,6 @@
 import { HEADER_BAR_CONFIG_SERVICE_INJECTION_TOKEN } from '../../injection-tokens';
 import { LuigiNode } from '../../models';
-import { Inject, Injectable, Optional } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 export interface NodeItem extends LuigiNode {
   node?: LuigiNode;
@@ -32,11 +32,10 @@ export interface HeaderBarConfigService {
 
 @Injectable({ providedIn: 'root' })
 export class HeaderBarService {
-  constructor(
-    @Optional()
-    @Inject(HEADER_BAR_CONFIG_SERVICE_INJECTION_TOKEN)
-    private headerBarConfig: HeaderBarConfigService,
-  ) {}
+  private headerBarConfig = inject<HeaderBarConfigService>(
+    HEADER_BAR_CONFIG_SERVICE_INJECTION_TOKEN as any,
+    { optional: true },
+  );
 
   public async getConfig(): Promise<LuigiBreadcrumb | undefined> {
     if (!this.headerBarConfig) {

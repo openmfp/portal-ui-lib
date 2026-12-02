@@ -18,7 +18,9 @@ describe('IframeService', () => {
   beforeEach(() => {
     service = TestBed.inject(IframeService);
     luigiCoreService = TestBed.inject(LuigiCoreService);
-    vi.spyOn(luigiCoreService, 'getConfigValue').mockImplementation(() => {});
+    vi.spyOn(luigiCoreService, 'getConfigValue').mockImplementation(
+      () => undefined,
+    );
     interceptor = service.iFrameCreationInterceptor();
   });
 
@@ -36,7 +38,7 @@ describe('IframeService', () => {
       };
     });
 
-    function createFrame(src: string = 'http://foo.com') {
+    function createFrame(src = 'http://foo.com') {
       const frame = document.createElement('iframe');
       frame.setAttribute('src', src);
       return frame;

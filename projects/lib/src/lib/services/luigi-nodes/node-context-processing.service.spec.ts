@@ -72,7 +72,7 @@ describe('NodeContextProcessingServiceImpl', () => {
 
   it('should execute default processing before custom processing', async () => {
     customNodeContextProcessingService!.processNodeContext.mockImplementation(
-      async () => {},
+      async () => undefined,
     );
 
     const entityNode: LuigiNode = {
@@ -194,11 +194,10 @@ describe('NodeContextProcessingServiceImpl', () => {
     };
     const ctx: NodeContext = {} as NodeContext;
 
-    try {
-      await service.processNodeContext('entity123', entityNode, ctx);
-    } catch (e) {
-      expect(entityNode.context.entityType).toBe('testEntity');
-    }
+    await expect(
+      service.processNodeContext('entity123', entityNode, ctx),
+    ).rejects.toThrow(error);
+    expect(entityNode.context.entityType).toBe('testEntity');
   });
 
   describe('without custom node context processing service', () => {

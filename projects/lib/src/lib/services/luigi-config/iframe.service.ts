@@ -8,12 +8,15 @@ import { Injectable, inject } from '@angular/core';
 export class IframeService {
   private luigiCoreService = inject(LuigiCoreService);
 
-  private isIFrameFeaturePolicyAllowed(policy: string, iframeURL: string) {
+  private isIFrameFeaturePolicyAllowed(_policy: string, _iframeURL: string) {
     // should be connected to a still to be developed permission management logic
     return true;
   }
 
-  private isIFrameSandboxPermissionAllowed(policy: string, iframeURL: string) {
+  private isIFrameSandboxPermissionAllowed(
+    _policy: string,
+    _iframeURL: string,
+  ) {
     // should be connected to a still to be developed permission management logic
     return true;
   }
@@ -23,7 +26,7 @@ export class IframeService {
       iframe: any,
       viewGroup: string,
       navigationNode: any,
-      microFrontendType: any,
+      _microFrontendType: any,
     ) => {
       this.applyIframePermissions(iframe, navigationNode, viewGroup);
     };

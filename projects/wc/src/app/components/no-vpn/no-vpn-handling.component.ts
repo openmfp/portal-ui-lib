@@ -17,12 +17,12 @@ import '@ui5/webcomponents-icons/dist/disconnected.js';
 
 @Component({
   selector: 'wc-no-vpn',
+  imports: [Button, Icon],
   standalone: true,
   templateUrl: './no-vpn-handling.component.html',
   styleUrl: './no-vpn-handling.component.scss',
-  imports: [Button, Icon],
-  encapsulation: ViewEncapsulation.ShadowDom,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.ShadowDom,
 })
 export class NoVPNHandlingComponent implements OnInit {
   private luigiCoreService = inject(LuigiCoreService);
@@ -55,8 +55,12 @@ export class NoVPNHandlingComponent implements OnInit {
     this.i18nService.translationTable = this.context().translationTable;
     return {
       title: this.i18nService.getTranslation('VPN_NEEDED_PAGE_TITLE'),
-      description: this.i18nService.getTranslation('VPN_NEEDED_PAGE_DESCRIPTION'),
-      retryButton: this.i18nService.getTranslation('VPN_NEEDED_PAGE_RETRY_BUTTON'),
+      description: this.i18nService.getTranslation(
+        'VPN_NEEDED_PAGE_DESCRIPTION',
+      ),
+      retryButton: this.i18nService.getTranslation(
+        'VPN_NEEDED_PAGE_RETRY_BUTTON',
+      ),
     };
   }
 }

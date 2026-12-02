@@ -1,4 +1,3 @@
-import { AnalyticsTracker } from '../models';
 import { provideAnalyticsTracking } from './analytics-tracker.initializer';
 
 describe('provideAnalyticsTracking', () => {

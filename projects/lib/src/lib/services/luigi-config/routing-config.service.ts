@@ -19,7 +19,7 @@ export class RoutingConfigServiceImpl implements RoutingConfigService {
       showModalPathInUrl: false,
       modalPathParam: 'modalPathParamDisabled',
       skipRoutingForUrlPatterns: [/.*/],
-      pageNotFoundHandler: () => {},
+      pageNotFoundHandler: () => undefined,
       ...(this.customRoutingConfigService?.getInitialRoutingConfig?.() || {}),
     };
   }
@@ -29,7 +29,7 @@ export class RoutingConfigServiceImpl implements RoutingConfigService {
       useHashRouting: false,
       showModalPathInUrl: true,
       modalPathParam: 'modal',
-      pageNotFoundHandler: () => {},
+      pageNotFoundHandler: () => undefined,
       ...(this.customRoutingConfigService?.getRoutingConfig?.() || {}),
     };
   }

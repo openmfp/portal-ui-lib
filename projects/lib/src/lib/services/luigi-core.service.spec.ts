@@ -81,7 +81,7 @@ describe('LuigiCoreService', () => {
   });
 
   it('should call removeAuthData', () => {
-    const authData = service.removeAuthData();
+    service.removeAuthData();
 
     expect(luigiMock.auth).toHaveBeenCalled();
     expect(luigiMock.auth().store.removeAuthData).toHaveBeenCalled();
@@ -126,7 +126,10 @@ describe('LuigiCoreService', () => {
   });
 
   it('should call getConfig', () => {
-    service.config;
+    const config = { settings: {} };
+    luigiMock.getConfig.mockReturnValueOnce(config);
+
+    expect(service.config).toBe(config);
     expect(luigiMock.getConfig).toHaveBeenCalled();
   });
 

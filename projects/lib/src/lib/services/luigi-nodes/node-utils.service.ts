@@ -1,10 +1,10 @@
 import { LuigiNode } from '../../models';
 import { LuigiCoreService } from '../luigi-core.service';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class NodeUtilsService {
-  constructor(private luigiCoreService: LuigiCoreService) {}
+  private luigiCoreService = inject(LuigiCoreService);
 
   retrieveGlobalHelpContext() {
     return (node: LuigiNode) => {

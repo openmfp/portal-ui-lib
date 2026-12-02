@@ -64,7 +64,7 @@ describe('NavigationConfigService', () => {
         portalConfig,
       );
       vi.spyOn(luigiCoreService, 'setFeatureToggle').mockImplementation(
-        () => {},
+        () => undefined,
       );
     });
 

@@ -60,7 +60,9 @@ describe('FeatureToggleComponent', () => {
     it('should initialize feature toggles from localStorage and LuigiClient', () => {
       const mockSettings = { feature1: false, feature2: true };
       vi.spyOn(featureToggleLocalStorage, 'read').mockReturnValue(mockSettings);
-      vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(() => {});
+      vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(
+        () => undefined,
+      );
 
       component.ngOnInit();
 
@@ -72,7 +74,9 @@ describe('FeatureToggleComponent', () => {
     it('should disable controls for features from query params', () => {
       const mockSettings = { feature1: false, feature2: true };
       vi.spyOn(featureToggleLocalStorage, 'read').mockReturnValue(mockSettings);
-      vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(() => {});
+      vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(
+        () => undefined,
+      );
 
       component.ngOnInit();
 
@@ -83,7 +87,9 @@ describe('FeatureToggleComponent', () => {
     it('should keep controls enabled when not in query params', () => {
       const mockSettings = { feature1: true, feature2: true };
       vi.spyOn(featureToggleLocalStorage, 'read').mockReturnValue(mockSettings);
-      vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(() => {});
+      vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(
+        () => undefined,
+      );
       component.queryParamsFeatures = [];
 
       component.ngOnInit();
@@ -98,7 +104,9 @@ describe('FeatureToggleComponent', () => {
     it('should add missing active toggles as enabled and store them', () => {
       const mockSettings = { feature1: false };
       vi.spyOn(featureToggleLocalStorage, 'read').mockReturnValue(mockSettings);
-      vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(() => {});
+      vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(
+        () => undefined,
+      );
 
       component.ngOnInit();
 

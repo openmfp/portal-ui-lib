@@ -2,14 +2,14 @@ import { LocalDevelopmentSettings, UserData } from '../models';
 import { UserSettingsValues } from './luigi-config/user-settings-config.service';
 import { MockedFunction } from 'vitest';
 
-type LocalStorageMock = {
+interface LocalStorageMock {
   getItem: MockedFunction<(key: string) => string | null>;
   setItem: MockedFunction<(key: string, value: string) => void>;
   removeItem: MockedFunction<(key: string) => void>;
   clear: MockedFunction<() => void>;
   key: MockedFunction<(index: number) => string | null>;
   length: number;
-};
+}
 
 const createLocalStorageMock = (): LocalStorageMock => ({
   getItem: vi.fn(),
@@ -87,7 +87,7 @@ describe('LocalDevelopmentSettingsLocalStorage', () => {
       localStorageMock.getItem.mockReturnValue('invalid json');
       const consoleSpy = vi
         .spyOn(console, 'error')
-        .mockImplementation(() => {});
+        .mockImplementation(() => undefined);
 
       const result = localDevelopmentSettingsLocalStorage.read();
 
@@ -119,7 +119,7 @@ describe('LocalDevelopmentSettingsLocalStorage', () => {
 
       const consoleSpy = vi
         .spyOn(console, 'error')
-        .mockImplementation(() => {});
+        .mockImplementation(() => undefined);
 
       localDevelopmentSettingsLocalStorage.store(testSettings);
 
@@ -139,7 +139,7 @@ describe('LocalDevelopmentSettingsLocalStorage', () => {
 
       const consoleSpy = vi
         .spyOn(console, 'error')
-        .mockImplementation(() => {});
+        .mockImplementation(() => undefined);
 
       localDevelopmentSettingsLocalStorage.store(emptySettings);
 
@@ -163,7 +163,7 @@ describe('LocalDevelopmentSettingsLocalStorage', () => {
 
       const consoleSpy = vi
         .spyOn(console, 'error')
-        .mockImplementation(() => {});
+        .mockImplementation(() => undefined);
 
       localDevelopmentSettingsLocalStorage.store(testSettings);
 
@@ -183,7 +183,7 @@ describe('LocalDevelopmentSettingsLocalStorage', () => {
 
       const consoleSpy = vi
         .spyOn(console, 'error')
-        .mockImplementation(() => {});
+        .mockImplementation(() => undefined);
 
       localDevelopmentSettingsLocalStorage.store(circularSettings);
 
@@ -294,7 +294,7 @@ describe('UserSettingsLocalStorage', () => {
     });
 
     it('should handle error when localStorage parsing fails', async () => {
-      vi.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(console, 'error').mockImplementation(() => undefined);
       localStorageMock.getItem.mockReturnValue('invalid-json');
 
       await expect(userSettingsLocalStorage.read(mockUserInfo)).rejects.toEqual(

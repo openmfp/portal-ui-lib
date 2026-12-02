@@ -31,7 +31,7 @@ export default [
         'error',
         {
           type: 'element',
-          prefix: 'wc',
+          prefix: ['wc', 'app'],
           style: 'kebab-case',
         },
       ],
@@ -45,6 +45,15 @@ export default [
       jest: {
         version: 29,
       },
+    },
+  },
+  {
+    files: ['projects/lib/src/public-api.ts'],
+    rules: {
+      '@typescript-eslint/triple-slash-reference': [
+        'error',
+        { path: 'always' },
+      ],
     },
   },
 ];

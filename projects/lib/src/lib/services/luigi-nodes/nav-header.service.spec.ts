@@ -65,7 +65,7 @@ describe('NavHeaderService', () => {
       entityNode.navHeader!.renderer!(
         container,
         entityNode,
-        () => {},
+        () => undefined,
         entityNode.navHeader!,
       );
 
@@ -141,7 +141,7 @@ describe('NavHeaderService', () => {
         entityNode.navHeader!.renderer!(
           containerElement,
           entityNode,
-          () => {},
+          () => undefined,
           {},
         );
 
@@ -155,7 +155,7 @@ describe('NavHeaderService', () => {
         entityNode.navHeader!.renderer!(
           containerElement,
           entityNode,
-          () => {},
+          () => undefined,
           navHeader,
         );
 
@@ -179,7 +179,7 @@ describe('NavHeaderService', () => {
         entityNode.navHeader!.renderer!(
           containerElement,
           entityNode,
-          () => {},
+          () => undefined,
           navHeader,
         );
 
@@ -194,7 +194,7 @@ describe('NavHeaderService', () => {
         entityNode.navHeader!.renderer!(
           containerElement,
           entityNode,
-          () => {},
+          () => undefined,
           navHeader,
         );
 
@@ -216,7 +216,7 @@ describe('NavHeaderService', () => {
         entityNode.navHeader!.renderer!(
           containerElement,
           entityNode,
-          () => {},
+          () => undefined,
           navHeader,
         );
 
@@ -239,7 +239,7 @@ describe('NavHeaderService', () => {
         entityNode.navHeader!.renderer!(
           containerElement,
           entityNode,
-          () => {},
+          () => undefined,
           navHeader,
         );
 
@@ -256,7 +256,7 @@ describe('NavHeaderService', () => {
         entityNode.navHeader!.renderer!(
           containerElement,
           entityNode,
-          () => {},
+          () => undefined,
           {
             label: 'Test Label',
           },
@@ -274,7 +274,7 @@ describe('NavHeaderService', () => {
         entityNode.navHeader!.renderer!(
           containerElement,
           entityNode,
-          () => {},
+          () => undefined,
           {
             label: 'Test Label',
           },

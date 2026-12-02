@@ -181,83 +181,78 @@ export class NodesProcessingService {
     }
   }
 
-  entityChildrenProvider(
+  async entityChildrenProvider(
     entityNode: LuigiNode,
     ctx: any,
     childrenByEntity: Record<string, LuigiNode[]>,
     directChildren: LuigiNode[],
     entityPath: string,
-  ) {
-    return new Promise<LuigiNode[]>(async (resolve, reject) => {
-      const entityTypeId = entityPath || entityNode?.defineEntity?.id;
-      const contextKey = entityNode?.defineEntity?.contextKey;
-      const entityId = contextKey ? ctx[contextKey] : undefined;
+  ): Promise<LuigiNode[]> {
+    const entityTypeId = entityPath || entityNode?.defineEntity?.id;
+    const contextKey = entityNode?.defineEntity?.contextKey;
+    const entityId = contextKey ? ctx[contextKey] : undefined;
 
-      const staticChildren = [
-        ...(directChildren || []),
-        ...(childrenByEntity[entityTypeId ?? ''] || []),
-      ];
+    const staticChildren = [
+      ...(directChildren || []),
+      ...(childrenByEntity[entityTypeId ?? ''] || []),
+    ];
 
-      await this.nodeContextProcessingService?.processNodeContext(
-        entityId,
-        entityNode,
-        ctx,
-      );
+    await this.nodeContextProcessingService?.processNodeContext(
+      entityId,
+      entityNode,
+      ctx,
+    );
 
-      if (!entityTypeId || !entityNode.defineEntity?.dynamicFetchId) {
-        const serverAndLocalNodes =
-          await this.localConfigurationService.replaceServerNodesWithLocalOnes(
-            staticChildren,
-            [entityPath],
-          );
-        const childrenList = await this.createChildrenList(
-          entityNode,
-          ctx,
-          childrenByEntity,
-          entityPath,
-          serverAndLocalNodes,
+    if (!entityTypeId || !entityNode.defineEntity?.dynamicFetchId) {
+      const serverAndLocalNodes =
+        await this.localConfigurationService.replaceServerNodesWithLocalOnes(
+          staticChildren,
+          [entityPath],
         );
-        resolve(childrenList);
-        return;
-      }
-
-      let dynamicRetrievedChildren: LuigiNode[],
-        staticRetrievedChildren: LuigiNode[] | undefined;
-
-      try {
-        const fetchContext = computeDynamicFetchContext(entityNode, ctx);
-        const dynamicFetchId = entityNode.defineEntity.dynamicFetchId;
-        dynamicRetrievedChildren =
-          await this.luigiNodesService.retrieveEntityChildren(
-            entityNode.defineEntity,
-            fetchContext.get(dynamicFetchId),
-          );
-        const serverAndLocalNodes =
-          await this.localConfigurationService.replaceServerNodesWithLocalOnes(
-            dynamicRetrievedChildren,
-            [entityPath],
-          );
-        dynamicRetrievedChildren = [...staticChildren, ...serverAndLocalNodes];
-        staticRetrievedChildren = staticChildren;
-
-        this.updateLuigiConfigWithDynamicRetrievedNodes(
-          dynamicRetrievedChildren,
-        );
-      } catch (error) {
-        dynamicRetrievedChildren = staticChildren;
-        staticRetrievedChildren = undefined;
-      }
-
       const childrenList = await this.createChildrenList(
         entityNode,
         ctx,
         childrenByEntity,
         entityPath,
-        dynamicRetrievedChildren,
-        staticRetrievedChildren,
+        serverAndLocalNodes,
       );
-      resolve(childrenList);
-    });
+      return childrenList;
+    }
+
+    let dynamicRetrievedChildren: LuigiNode[],
+      staticRetrievedChildren: LuigiNode[] | undefined;
+
+    try {
+      const fetchContext = computeDynamicFetchContext(entityNode, ctx);
+      const dynamicFetchId = entityNode.defineEntity.dynamicFetchId;
+      dynamicRetrievedChildren =
+        await this.luigiNodesService.retrieveEntityChildren(
+          entityNode.defineEntity,
+          fetchContext.get(dynamicFetchId),
+        );
+      const serverAndLocalNodes =
+        await this.localConfigurationService.replaceServerNodesWithLocalOnes(
+          dynamicRetrievedChildren,
+          [entityPath],
+        );
+      dynamicRetrievedChildren = [...staticChildren, ...serverAndLocalNodes];
+      staticRetrievedChildren = staticChildren;
+
+      this.updateLuigiConfigWithDynamicRetrievedNodes(dynamicRetrievedChildren);
+    } catch {
+      dynamicRetrievedChildren = staticChildren;
+      staticRetrievedChildren = undefined;
+    }
+
+    const childrenList = await this.createChildrenList(
+      entityNode,
+      ctx,
+      childrenByEntity,
+      entityPath,
+      dynamicRetrievedChildren,
+      staticRetrievedChildren,
+    );
+    return childrenList;
   }
 
   private createChildrenList(

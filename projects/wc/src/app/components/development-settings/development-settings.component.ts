@@ -26,9 +26,6 @@ import {
 
 @Component({
   selector: 'wc-development-settings',
-  standalone: true,
-  templateUrl: './development-settings.component.html',
-  styleUrl: './development-settings.component.scss',
   imports: [
     Switch,
     Link,
@@ -39,8 +36,11 @@ import {
     ListItemCustom,
     ReactiveFormsModule,
   ],
-  encapsulation: ViewEncapsulation.ShadowDom,
+  standalone: true,
+  templateUrl: './development-settings.component.html',
+  styleUrl: './development-settings.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.ShadowDom,
 })
 export class DevelopmentSettingsComponent implements OnInit {
   private i18nService = inject(I18nService);
@@ -119,7 +119,9 @@ export class DevelopmentSettingsComponent implements OnInit {
 
   toggleUrl(index: number) {
     this.configs.update((configs) =>
-      configs.map((c, i) => (i === index ? { ...c, active: c.active === false } : c)),
+      configs.map((c, i) =>
+        i === index ? { ...c, active: c.active === false } : c,
+      ),
     );
     this.saveDevelopmentSettings();
   }

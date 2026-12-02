@@ -46,8 +46,7 @@ describe('Luigi WebComponents Utils', () => {
       >
     ).mockReturnValue(element);
     const _registerWebcomponent = vi.fn();
-    // @ts-ignore
-    window.Luigi = { _registerWebcomponent };
+    (window as any).Luigi = { _registerWebcomponent };
 
     setCurrentScript(src);
 
@@ -70,8 +69,7 @@ describe('Luigi WebComponents Utils', () => {
       >
     ).mockReturnValue(element);
     const _registerWebcomponent = vi.fn();
-    // @ts-ignore
-    window.Luigi = { _registerWebcomponent };
+    (window as any).Luigi = { _registerWebcomponent };
 
     wc.registerLuigiWebComponent(
       component,
@@ -100,8 +98,7 @@ describe('Luigi WebComponents Utils', () => {
       >
     ).mockReturnValue(element);
     const _registerWebcomponent = vi.fn();
-    // @ts-ignore
-    window.Luigi = { _registerWebcomponent };
+    (window as any).Luigi = { _registerWebcomponent };
 
     setCurrentScript('http://localhost:12345/main.js#component1');
 
@@ -134,8 +131,7 @@ describe('Luigi WebComponents Utils', () => {
       >
     ).mockReturnValue(element);
     const _registerWebcomponent = vi.fn();
-    // @ts-ignore
-    window.Luigi = { _registerWebcomponent };
+    (window as any).Luigi = { _registerWebcomponent };
 
     setCurrentScript('http://localhost:12345/main.js');
 
@@ -161,7 +157,8 @@ describe('Luigi WebComponents Utils', () => {
     });
 
     it('should return capturedSrc when currentScript is null', () => {
-      const src = 'http://localhost:4200/assets/openmfp-portal-ui-wc.js#development-settings';
+      const src =
+        'http://localhost:4200/assets/openmfp-portal-ui-wc.js#development-settings';
 
       Object.defineProperty(document, 'currentScript', {
         value: null,
@@ -175,8 +172,10 @@ describe('Luigi WebComponents Utils', () => {
     });
 
     it('should prefer currentScript.src over capturedSrc', () => {
-      const currentScriptSrc = 'http://localhost:3000/assets/openmfp-portal-ui-wc.js#development-settings';
-      const capturedSrc = 'http://localhost:4200/assets/openmfp-portal-ui-wc.js#development-settings';
+      const currentScriptSrc =
+        'http://localhost:3000/assets/openmfp-portal-ui-wc.js#development-settings';
+      const capturedSrc =
+        'http://localhost:4200/assets/openmfp-portal-ui-wc.js#development-settings';
 
       Object.defineProperty(document, 'currentScript', {
         value: { getAttribute: () => currentScriptSrc },

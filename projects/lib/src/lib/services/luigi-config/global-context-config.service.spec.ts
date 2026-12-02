@@ -5,7 +5,6 @@ import { AuthService, ConfigService, EnvConfigService } from '../portal';
 import { GlobalContextConfigService } from './global-context-config.service';
 import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { fail } from 'assert';
 import { MockedObject } from 'vitest';
 import { mock } from 'vitest-mock-extended';
 
@@ -53,12 +52,9 @@ describe('GlobalContextConfigService', () => {
         error,
       );
 
-      try {
-        await globalContextConfigService.getGlobalContext();
-        fail();
-      } catch (e) {
-        expect(e).toEqual(error);
-      }
+      await expect(
+        globalContextConfigService.getGlobalContext(),
+      ).rejects.toEqual(error);
     });
 
     it('should return global context with all details', async () => {

@@ -22,7 +22,9 @@ function createMemoryStorage(): Storage {
     get length() {
       return store.size;
     },
-    clear: () => store.clear(),
+    clear: () => {
+      store.clear();
+    },
     getItem: (k) => (store.has(k) ? store.get(k)! : null),
     key: (i) => Array.from(store.keys())[i] ?? null,
     removeItem: (k) => {

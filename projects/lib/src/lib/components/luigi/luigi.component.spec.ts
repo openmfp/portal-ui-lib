@@ -87,9 +87,7 @@ describe('LuigiComponent', () => {
   it('should log error if init fails', async () => {
     const error = new Error('fail');
     authConfigService.getAuthConfig.mockRejectedValue(error);
-    const spy = vi
-      .spyOn(console, 'error')
-      .mockImplementation((message: string) => {});
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     await component.ngOnInit();
     expect(spy).toHaveBeenCalledWith(
       `Luigi Component init failed: ${error.toString()}`,

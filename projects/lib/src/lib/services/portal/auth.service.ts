@@ -6,7 +6,7 @@ import {
   UserTokenData,
 } from '../../models';
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { jwtDecode } from 'jwt-decode';
 import { Observable, Subject, lastValueFrom } from 'rxjs';
 
@@ -14,10 +14,10 @@ import { Observable, Subject, lastValueFrom } from 'rxjs';
   providedIn: 'root',
 })
 export class AuthService {
+  private http = inject(HttpClient);
+
   private authEventSubject = new Subject<AuthEvent>();
   private authData!: AuthData;
-
-  constructor(private http: HttpClient) {}
 
   get authEvents(): Observable<AuthEvent> {
     return this.authEventSubject.asObservable();
@@ -54,7 +54,7 @@ export class AuthService {
   private parseJwt = (token: string): any => {
     try {
       return jwtDecode(token);
-    } catch (Error) {
+    } catch {
       return null;
     }
   };

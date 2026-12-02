@@ -108,7 +108,9 @@ describe('NoVPNHandlingComponent', () => {
     illustratedFixture.detectChanges();
 
     const root = illustratedFixture.nativeElement.shadowRoot;
-    expect(root.querySelector('[data-e2e="no-vpn-illustration"]')).not.toBeNull();
+    expect(
+      root.querySelector('[data-e2e="no-vpn-illustration"]'),
+    ).not.toBeNull();
     expect(root.querySelector('[data-e2e="no-vpn-icon"]')).toBeNull();
   });
 

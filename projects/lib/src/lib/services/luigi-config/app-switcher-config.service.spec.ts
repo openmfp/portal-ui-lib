@@ -158,7 +158,7 @@ describe('AppSwitcherConfigServiceImpl', () => {
     let mockItem: any;
     let mockSlot: HTMLElement;
     let mockAppSwitcherApiObj: any;
-    let itemRenderer: Function;
+    let itemRenderer: (...args: any[]) => any;
 
     beforeEach(() => {
       mockItem = {
@@ -196,10 +196,6 @@ describe('AppSwitcherConfigServiceImpl', () => {
       itemRenderer(mockItem, mockSlot, mockAppSwitcherApiObj);
 
       const anchor = mockSlot.querySelector('a');
-      const mockEvent = {
-        stopPropagation: vi.fn(),
-      };
-
       // Simulate click
       anchor?.dispatchEvent(new MouseEvent('click'));
 

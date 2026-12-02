@@ -94,17 +94,11 @@ export class LuigiCoreService {
     )?.extendedContext?.context;
   }
 
-  setGlobalContext(
-    globalContext: Record<string, any>,
-    preventUpdate: boolean = false,
-  ) {
+  setGlobalContext(globalContext: Record<string, any>, preventUpdate = false) {
     luigi.setGlobalContext(globalContext, preventUpdate);
   }
 
-  setInGlobalContext(
-    context: Record<string, any>,
-    preventUpdate: boolean = false,
-  ) {
+  setInGlobalContext(context: Record<string, any>, preventUpdate = false) {
     luigi.setGlobalContext(
       { ...this.getGlobalContext(), ...context },
       preventUpdate,

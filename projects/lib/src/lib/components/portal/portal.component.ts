@@ -5,10 +5,10 @@ document.body.classList.add('ui5-content-density-compact');
 
 @Component({
   selector: 'app-portal',
-  standalone: true,
   imports: [RouterOutlet],
+  standalone: true,
   templateUrl: './portal.component.html',
-  styleUrls: ['./portal.component.scss'],
+  styleUrl: './portal.component.scss',
   encapsulation: ViewEncapsulation.None,
 })
 export class PortalComponent {}

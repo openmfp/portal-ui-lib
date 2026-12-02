@@ -45,7 +45,7 @@ export class ChildrenNodesService {
             entityContext[dynamicFetchId] = (
               await this.configService.getEntityConfig(dynamicFetchId, context)
             ).entityContext;
-          } catch (error) {
+          } catch {
             console.error(
               entityNode.defineEntity?.id,
               'does not exist',

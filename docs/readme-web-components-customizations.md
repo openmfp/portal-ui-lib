@@ -38,11 +38,11 @@ Because the request uses `no-cors`, the URL does not need to send CORS headers. 
 
 The texts come from the portal translations:
 
-| Key | English default |
-| --- | --- |
-| `VPN_NEEDED_PAGE_TITLE` | VPN Needed |
-| `VPN_NEEDED_PAGE_DESCRIPTION` | Connect to the corporate network to view this extension UI directly in the Portal. |
-| `VPN_NEEDED_PAGE_RETRY_BUTTON` | Retry |
+| Key                            | English default                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| `VPN_NEEDED_PAGE_TITLE`        | VPN Needed                                                                         |
+| `VPN_NEEDED_PAGE_DESCRIPTION`  | Connect to the corporate network to view this extension UI directly in the Portal. |
+| `VPN_NEEDED_PAGE_RETRY_BUTTON` | Retry                                                                              |
 
 ### Appearance
 

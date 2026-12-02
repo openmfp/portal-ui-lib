@@ -198,7 +198,10 @@ describe('DevelopmentSettingsComponent', () => {
       component.addUrl(validUrl);
 
       expect(component['errors']()).toEqual([]);
-      expect(component.configs()).toContainEqual({ url: validUrl, active: true });
+      expect(component.configs()).toContainEqual({
+        url: validUrl,
+        active: true,
+      });
       expect(component.LuigiClient().publishEvent).toHaveBeenCalledTimes(1);
     });
   });

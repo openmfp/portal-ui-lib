@@ -36,7 +36,9 @@ function buildTestBed(
   const mockI18nService = {
     getTranslationAsync: vi
       .fn()
-      .mockImplementation((key: string) => Promise.resolve(key + '_translated')),
+      .mockImplementation((key: string) =>
+        Promise.resolve(key + '_translated'),
+      ),
   };
 
   TestBed.configureTestingModule({
@@ -61,9 +63,8 @@ describe('ErrorScreenComponent', () => {
     let mockI18nService: { getTranslationAsync: ReturnType<typeof vi.fn> };
 
     beforeEach(async () => {
-      ({ mockLuigiCoreService, mockRouter, mockI18nService } = buildTestBed(
-        NOT_FOUND_DATA,
-      ));
+      ({ mockLuigiCoreService, mockRouter, mockI18nService } =
+        buildTestBed(NOT_FOUND_DATA));
       await TestBed.compileComponents();
       fixture = TestBed.createComponent(ErrorScreenComponent);
       component = fixture.componentInstance;
@@ -114,7 +115,9 @@ describe('ErrorScreenComponent', () => {
       expect(component.title()).toBe('ERROR_NOT_FOUND_TITLE_translated');
       expect(component.subtitle()).toBe('ERROR_NOT_FOUND_SUBTITLE_translated');
       expect(component.buttonText()).toBe('ERROR_GO_HOME_BUTTON_translated');
-      expect(component.errorDetailsLabel()).toBe('ERROR_DETAILS_LABEL_translated');
+      expect(component.errorDetailsLabel()).toBe(
+        'ERROR_DETAILS_LABEL_translated',
+      );
     });
 
     it('should navigate to / when goHome() is called', () => {
@@ -129,9 +132,8 @@ describe('ErrorScreenComponent', () => {
     let mockI18nService: { getTranslationAsync: ReturnType<typeof vi.fn> };
 
     beforeEach(async () => {
-      ({ mockLuigiCoreService, mockRouter, mockI18nService } = buildTestBed(
-        NOT_AUTHORIZED_DATA,
-      ));
+      ({ mockLuigiCoreService, mockRouter, mockI18nService } =
+        buildTestBed(NOT_AUTHORIZED_DATA));
       await TestBed.compileComponents();
       fixture = TestBed.createComponent(ErrorScreenComponent);
       component = fixture.componentInstance;
@@ -190,9 +192,8 @@ describe('ErrorScreenComponent', () => {
     let mockI18nService: { getTranslationAsync: ReturnType<typeof vi.fn> };
 
     beforeEach(async () => {
-      ({ mockLuigiCoreService, mockRouter, mockI18nService } = buildTestBed(
-        UNEXPECTED_DATA,
-      ));
+      ({ mockLuigiCoreService, mockRouter, mockI18nService } =
+        buildTestBed(UNEXPECTED_DATA));
       await TestBed.compileComponents();
       fixture = TestBed.createComponent(ErrorScreenComponent);
       component = fixture.componentInstance;
@@ -281,7 +282,10 @@ describe('ErrorScreenComponent', () => {
     });
 
     it('should display both code and message when both params are provided', async () => {
-      buildTestBed(UNEXPECTED_DATA, { code: '500', message: 'Internal Server Error' });
+      buildTestBed(UNEXPECTED_DATA, {
+        code: '500',
+        message: 'Internal Server Error',
+      });
       await TestBed.compileComponents();
       fixture = TestBed.createComponent(ErrorScreenComponent);
       component = fixture.componentInstance;

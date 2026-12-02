@@ -5,8 +5,8 @@
       <div class="explanation">{{ textTable.explanation }}</div>
       <ui5-link
         class="line-height-normal"
-        target="_blank"
         href="https://github.com/openmfp/portal-ui-lib/blob/main/README.md#Local-Application-Development"
+        target="_blank"
       >
         {{ textTable.link }}
       </ui5-link>
@@ -20,7 +20,7 @@
         class="switch-active"
         [checked]="isActive()"
         (change)="switchIsActive()"
-      ></ui5-switch>
+      />
     </div>
 
     <div class="config-input">
@@ -29,27 +29,27 @@
         {{ textTable.urlsInput.label }}
       </ui5-label>
       <ui5-input
+        aria-required="true"
         class="line-height-normal field-control"
         id="input-url"
-        type="Text"
         placeholder="http://localhost:4200/assets/content-configuration.json"
-        aria-required="true"
+        type="Text"
         [formControl]="urlInput"
-      ></ui5-input>
+      />
       @if (errors().length) {
         <div class="line-height-normal">{{ textTable.urlsInput.error }}</div>
       }
       <div class="config-input-buttons">
         <ui5-button
-          design="Emphasized"
           class="compact-button"
+          design="Emphasized"
           (click)="addUrl(urlInput.value)"
         >
           {{ textTable.addButton }}
         </ui5-button>
         <ui5-button
-          design="Transparent"
           class="compact-button"
+          design="Transparent"
           (click)="urlInput.reset()"
         >
           {{ textTable.clearButton }}
@@ -57,28 +57,28 @@
       </div>
       <div class="config-list">
         <ui5-list class="config-list-wrapper" separators="Inner">
-          @for (
-            item of configs();
-            track item.url;
-            let ind = $index
-          ) {
+          @for (item of configs(); track item.url) {
             <ui5-li-custom class="config-list-item">
               <div class="list-item-row">
-                <span class="list-item-text" [class.list-item-text--inactive]="item.active === false" title="{{ item.url }}">{{ item.url }}</span>
+                <span
+                  class="list-item-text"
+                  [class.list-item-text--inactive]="item.active === false"
+                  [title]="item.url"
+                  >{{ item.url }}</span
+                >
                 <ui5-switch
                   [checked]="item.active !== false"
-                  (change)="toggleUrl(ind)"
-                ></ui5-switch>
+                  (change)="toggleUrl($index)"
+                />
                 <ui5-button
                   class="remove-button"
                   design="Transparent"
                   icon="decline"
-                  tooltip="{{ textTable.removeButton }}"
-                  (click)="removeUrl(ind)"
-                ></ui5-button>
+                  [tooltip]="textTable.removeButton"
+                  (click)="removeUrl($index)"
+                />
               </div>
             </ui5-li-custom>
-
           }
         </ui5-list>
       </div>
@@ -97,34 +97,30 @@
           {{ textTable.serviceProviderConfig.keyInput.label }}
         </ui5-label>
         <ui5-input
+          aria-required="true"
           class="line-height-normal field-control"
           id="input-key"
           type="Text"
-          placeholder="{{
-            textTable.serviceProviderConfig.keyInput.placeholder
-          }}"
-          aria-required="true"
           [formControl]="serviceProviderForm.controls.key"
-        ></ui5-input>
+          [placeholder]="textTable.serviceProviderConfig.keyInput.placeholder"
+        />
         <br />
         <ui5-label class="line-height-normal field-label" for="input-value">
           {{ textTable.serviceProviderConfig.valueInput.label }}
         </ui5-label>
         <ui5-input
+          aria-required="true"
           class="line-height-normal field-control"
           id="input-value"
           type="Text"
-          placeholder="{{
-            textTable.serviceProviderConfig.valueInput.placeholder
-          }}"
-          aria-required="true"
           [formControl]="serviceProviderForm.controls.value"
-        ></ui5-input>
+          [placeholder]="textTable.serviceProviderConfig.valueInput.placeholder"
+        />
       </div>
       <div class="config-input-buttons">
         <ui5-button
-          design="Emphasized"
           class="compact-button"
+          design="Emphasized"
           (click)="
             addServiceProviderConfig(
               serviceProviderForm.controls.key.value,
@@ -135,8 +131,8 @@
           {{ textTable.addButton }}
         </ui5-button>
         <ui5-button
-          design="Transparent"
           class="compact-button"
+          design="Transparent"
           (click)="serviceProviderForm.reset()"
         >
           {{ textTable.clearButton }}
@@ -146,8 +142,7 @@
         <ui5-list class="config-list-wrapper" separators="Inner">
           @for (
             item of Object.entries(serviceProviderConfig());
-            track item[0];
-            let ind = $index
+            track item[0]
           ) {
             <ui5-li-custom class="config-list-item">
               <div class="list-item-row">
@@ -158,9 +153,9 @@
                   class="remove-button"
                   design="Transparent"
                   icon="decline"
-                  tooltip="{{ textTable.removeButton }}"
+                  [tooltip]="textTable.removeButton"
                   (click)="removeServiceProviderConfig(item[0])"
-                ></ui5-button>
+                />
               </div>
             </ui5-li-custom>
           }
