@@ -24,7 +24,9 @@
     "test:wc": "ng test wc --watch=false",
     "test:lib": "ng test lib --watch=false",
     "lint": "ng lint",
-    "lint:fix": "ng lint --fix"
+    "lint:fix": "ng lint --fix",
+    "format": "prettier . --write --list-different",
+    "check-format": "prettier . --check"
   },
   "prettier": "@openmfp/config-prettier",
   "dependencies": {
