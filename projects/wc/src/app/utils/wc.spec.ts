@@ -46,8 +46,7 @@ describe('Luigi WebComponents Utils', () => {
       >
     ).mockReturnValue(element);
     const _registerWebcomponent = vi.fn();
-    // @ts-ignore
-    window.Luigi = { _registerWebcomponent };
+    (window as any).Luigi = { _registerWebcomponent };
 
     setCurrentScript(src);
 
@@ -70,8 +69,7 @@ describe('Luigi WebComponents Utils', () => {
       >
     ).mockReturnValue(element);
     const _registerWebcomponent = vi.fn();
-    // @ts-ignore
-    window.Luigi = { _registerWebcomponent };
+    (window as any).Luigi = { _registerWebcomponent };
 
     wc.registerLuigiWebComponent(
       component,
@@ -100,8 +98,7 @@ describe('Luigi WebComponents Utils', () => {
       >
     ).mockReturnValue(element);
     const _registerWebcomponent = vi.fn();
-    // @ts-ignore
-    window.Luigi = { _registerWebcomponent };
+    (window as any).Luigi = { _registerWebcomponent };
 
     setCurrentScript('http://localhost:12345/main.js#component1');
 
@@ -134,8 +131,7 @@ describe('Luigi WebComponents Utils', () => {
       >
     ).mockReturnValue(element);
     const _registerWebcomponent = vi.fn();
-    // @ts-ignore
-    window.Luigi = { _registerWebcomponent };
+    (window as any).Luigi = { _registerWebcomponent };
 
     setCurrentScript('http://localhost:12345/main.js');
 

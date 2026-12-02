@@ -2,15 +2,15 @@ import { AuthEvent } from '../../models';
 import { GlobalContextConfigService } from '../luigi-config/global-context-config.service';
 import { LuigiCoreService } from '../luigi-core.service';
 import { AuthService } from '../portal';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class SessionRefreshService {
-  constructor(
-    private authService: AuthService,
-    private luigiCoreService: LuigiCoreService,
-    private navigationGlobalContextConfigService: GlobalContextConfigService,
-  ) {}
+  private authService = inject(AuthService);
+  private luigiCoreService = inject(LuigiCoreService);
+  private navigationGlobalContextConfigService = inject(
+    GlobalContextConfigService,
+  );
 
   async refresh() {
     const isRefreshed = await this.authService.refresh();

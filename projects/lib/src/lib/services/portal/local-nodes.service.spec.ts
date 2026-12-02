@@ -42,9 +42,6 @@ describe('LocalNodesService', () => {
   });
 
   it('should return null if called with empty configurations', async () => {
-    // Arrange
-    const expectedResponse = [];
-
     // Act
     const getLuigiDataFromConfigurations =
       await service.getLuigiNodesFromConfigurations([]);

@@ -73,7 +73,7 @@ describe('LocalConfigurationServiceImpl', () => {
       });
       luigiDataConfigServiceMock.getLuigiNodesFromConfigurations.mockImplementation(
         async (conf: ContentConfiguration[]) => {
-          return { nodes: conf.map((c) => ({ context: {} as NodeContext })) };
+          return { nodes: conf.map(() => ({ context: {} as NodeContext })) };
         },
       );
       httpClient.get = vi.fn().mockReturnValue(of({}));
@@ -430,7 +430,7 @@ describe('LocalConfigurationServiceImpl', () => {
       expect(httpClient.get).toHaveBeenCalledWith('http://legacy.test');
     });
 
-    it('should return an empty array for a dev environment if the request fails', async () => {
+    it('should return an empty array if there are no local nodes', async () => {
       luigiDataConfigServiceMock.getLuigiNodesFromConfigurations.mockResolvedValue(
         { nodes: [] },
       );

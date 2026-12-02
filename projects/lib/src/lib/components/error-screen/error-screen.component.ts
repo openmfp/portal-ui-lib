@@ -3,17 +3,24 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
+  inject,
   signal,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
+  selector: 'app-error-screen',
   standalone: true,
   templateUrl: './error-screen.component.html',
   styleUrl: './error-screen.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ErrorScreenComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private luigiCoreService = inject(LuigiCoreService);
+  private i18nService = inject(I18nService);
+
   title = signal<string>('');
   subtitle = signal<string>('');
   buttonText = signal<string>('');
@@ -22,13 +29,6 @@ export class ErrorScreenComponent implements OnInit {
   message = signal<string>('');
   expandedByDefault = signal<boolean>(false);
   errorDetailsLabel = signal<string>('');
-
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private luigiCoreService: LuigiCoreService,
-    private i18nService: I18nService,
-  ) {}
 
   async ngOnInit(): Promise<void> {
     this.luigiCoreService.ux().hideAppLoadingIndicator();

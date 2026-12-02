@@ -34,7 +34,7 @@ export class NodeContextProcessingServiceImpl implements NodeContextProcessingSe
   private async defaultProcessNodeContext(
     entityId: string | undefined,
     entityNode: LuigiNode,
-    ctx: NodeContext,
+    _ctx: NodeContext,
   ): Promise<void> {
     entityNode.context.entityType = entityNode.defineEntity?.id;
   }

@@ -23,7 +23,9 @@ describe('NodeSortingService', () => {
   beforeEach(() => {
     service = TestBed.inject(NodeSortingService);
     luigiCoreService = TestBed.inject(LuigiCoreService);
-    vi.spyOn(luigiCoreService, 'getConfigValue').mockImplementation(() => {});
+    vi.spyOn(luigiCoreService, 'getConfigValue').mockImplementation(
+      () => undefined,
+    );
   });
   beforeEach(() => {
     entityDefinitionNode1 = {

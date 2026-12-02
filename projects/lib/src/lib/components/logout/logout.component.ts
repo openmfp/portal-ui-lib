@@ -8,27 +8,27 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
+  inject,
   signal,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
+  selector: 'app-logout',
   standalone: true,
   templateUrl: './logout.component.html',
   styleUrl: './logout.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LogoutComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private luigiCoreService = inject(LuigiCoreService);
+  private i18nService = inject(I18nService);
+  private loginEventService = inject(LoginEventService);
+
   headline = signal<string>('');
   hint = signal<string>('');
   btnText = signal<string>('');
-
-  constructor(
-    private route: ActivatedRoute,
-    private luigiCoreService: LuigiCoreService,
-    private i18nService: I18nService,
-    private loginEventService: LoginEventService,
-  ) {}
 
   async ngOnInit(): Promise<void> {
     this.luigiCoreService.ux().hideAppLoadingIndicator();

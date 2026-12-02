@@ -207,7 +207,7 @@ export interface NavHeader {
   type?: string;
   icon?: string;
   useTitleResolver?: boolean;
-  renderer?: Function;
+  renderer?: (...args: any[]) => any;
   context?: Record<string, any>;
   showUpLink?: boolean;
 }

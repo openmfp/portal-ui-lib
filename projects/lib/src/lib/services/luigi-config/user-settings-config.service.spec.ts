@@ -53,10 +53,12 @@ describe('UserSettingsConfigService', () => {
       null,
     );
     vi.spyOn(localDevelopmentSettingsLocalStorage, 'store').mockImplementation(
-      () => {},
+      () => undefined,
     );
     vi.spyOn(featureToggleLocalStorage, 'read').mockReturnValue({});
-    vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(() => {});
+    vi.spyOn(featureToggleLocalStorage, 'store').mockImplementation(
+      () => undefined,
+    );
 
     TestBed.configureTestingModule({
       providers: [
@@ -168,7 +170,7 @@ describe('UserSettingsConfigService', () => {
         frame_userAccount: { language: 'en' },
       } as UserSettingsValues;
 
-      await result.storeUserSettings(newSettings, previousSettings);
+      result.storeUserSettings(newSettings, previousSettings);
       expect(userSettingsLocalStorage.store).toHaveBeenCalledWith(newSettings);
       expect(themingServiceMock.applyTheme).toHaveBeenCalledWith('new-theme');
       expect(globalThis.location.reload).toHaveBeenCalled();
@@ -234,7 +236,7 @@ describe('UserSettingsConfigService', () => {
 
       globalThis.location.reload = vi.fn();
 
-      await result.storeUserSettings(newSettings, previousSettings);
+      result.storeUserSettings(newSettings, previousSettings);
       expect(localDevelopmentSettingsLocalStorage.store).toHaveBeenCalledWith({
         isActive: true,
       });
@@ -340,7 +342,7 @@ describe('UserSettingsConfigService', () => {
       } as UserSettingsValues;
       const previousSettings = {} as UserSettingsValues;
 
-      await result.storeUserSettings(newSettings, previousSettings);
+      result.storeUserSettings(newSettings, previousSettings);
 
       expect(featureToggleLocalStorage.store).toHaveBeenCalledWith({
         feature1: true,
@@ -387,7 +389,7 @@ describe('UserSettingsConfigService', () => {
       } as UserSettingsValues;
       const previousSettings = {} as UserSettingsValues;
 
-      await result.storeUserSettings(newSettings, previousSettings);
+      result.storeUserSettings(newSettings, previousSettings);
 
       expect(featureToggleLocalStorage.store).not.toHaveBeenCalled();
       expect(

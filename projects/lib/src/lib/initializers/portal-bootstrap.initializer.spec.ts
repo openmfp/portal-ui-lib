@@ -98,7 +98,7 @@ describe('bootstrap', () => {
   it('should handle getEnvConfig error gracefully', async () => {
     const consoleSpy = vi
       .spyOn(console, 'error')
-      .mockImplementation((message: string) => {});
+      .mockImplementation(() => undefined);
     const error = new Error('Config error');
     envConfigService.getEnvConfig.mockRejectedValue(error);
 
@@ -116,7 +116,7 @@ describe('bootstrap', () => {
   it('should handle refresh error gracefully', async () => {
     const consoleSpy = vi
       .spyOn(console, 'error')
-      .mockImplementation((message: string) => {});
+      .mockImplementation(() => undefined);
     const error = new Error('Refresh error');
     envConfigService.getEnvConfig.mockResolvedValue({
       oauthServerUrl: 'https://oauth.example.com',

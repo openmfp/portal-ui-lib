@@ -209,18 +209,17 @@ export class I18nService {
       { value: 'en', label: 'USERSETTINGSDIALOG_LANGUAGE_EN' },
     ];
 
-    try {
-      const { developmentInstance } =
-        await this.envConfigService.getEnvConfig();
+    const developmentInstance = await this.envConfigService.getEnvConfig().then(
+      (envConfig) => envConfig.developmentInstance,
+      () => false,
+    );
 
-      if (developmentInstance) {
-        languages.push({
-          value: 'de',
-          label: 'USERSETTINGSDIALOG_LANGUAGE_DE',
-        });
-      }
-    } finally {
-      return languages;
+    if (developmentInstance) {
+      languages.push({
+        value: 'de',
+        label: 'USERSETTINGSDIALOG_LANGUAGE_DE',
+      });
     }
+    return languages;
   }
 }

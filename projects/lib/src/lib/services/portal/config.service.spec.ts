@@ -100,6 +100,7 @@ describe('ConfigService', () => {
       // Assert
       const testRequest = httpTestingController.expectOne('/rest/config');
       testRequest.flush([]);
+      expect(testRequest.request.method).toBe('GET');
     });
   });
 
@@ -196,12 +197,10 @@ describe('ConfigService', () => {
       testRequest.flush({}, error403);
 
       // Assert
-      try {
-        await configsPromise;
-      } catch (e) {
-        expect((e as any).status).toEqual(error403.status);
-        expect((e as any).statusText).toEqual('Forbidden');
-      }
+      await expect(configsPromise).rejects.toMatchObject({
+        status: error403.status,
+        statusText: 'Forbidden',
+      });
     });
 
     it('should get the entity config only once', async () => {

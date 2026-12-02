@@ -6,6 +6,7 @@ import {
 } from '../../models';
 import { AuthService } from './auth.service';
 import { HttpClient } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
 import { Observable, firstValueFrom, of, take, toArray } from 'rxjs';
 import { MockedObject } from 'vitest';
 
@@ -19,7 +20,13 @@ describe('AuthService', () => {
       get: vi.fn(),
     } as any;
 
-    service = new AuthService(httpClientMock);
+    TestBed.configureTestingModule({
+      providers: [
+        AuthService,
+        { provide: HttpClient, useValue: httpClientMock },
+      ],
+    });
+    service = TestBed.inject(AuthService);
   });
 
   it('should be created', () => {

@@ -1,8 +1,8 @@
 import { EntityDefinition } from './luigi';
 
-export interface PortalContext extends Record<string, any> {}
+export type PortalContext = Record<string, any>;
 
-export interface EntityContext extends Record<string, any> {}
+export type EntityContext = Record<string, any>;
 
 export interface LuigiGlobalContext extends Record<string, any> {
   portalContext: PortalContext;

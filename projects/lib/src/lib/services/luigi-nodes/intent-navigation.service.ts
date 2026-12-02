@@ -5,8 +5,6 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class IntentNavigationService {
-  constructor() {}
-
   /**
    * This function builds the Luigi based intent mapping configuration from the pre-built intent target knowledge
    * It iterates existing intentMappings and constructs pathSegment from the relative path of the defined entity and the target

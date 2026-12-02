@@ -14,27 +14,30 @@ import { GlobalContextConfigService } from './global-context-config.service';
 import { HeaderBarService } from './luigi-breadcrumb-config.service';
 import { NodeChangeHookConfigService } from './node-change-hook-config.service';
 import { UserProfileConfigService } from './user-profile-config.service';
-import { Inject, Injectable, Optional } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class NavigationConfigService {
-  constructor(
-    private envConfigService: EnvConfigService,
-    private luigiNodesService: LuigiNodesService,
-    private intentNavigationService: IntentNavigationService,
-    private navigationGlobalContextConfigService: GlobalContextConfigService,
-    @Optional()
-    @Inject(LUIGI_USER_PROFILE_CONFIG_SERVICE_INJECTION_TOKEN)
-    private userProfileConfigService: UserProfileConfigService,
-    @Optional()
-    @Inject(LUIGI_APP_SWITCHER_CONFIG_SERVICE_INJECTION_TOKEN)
-    private appSwitcherConfigService: AppSwitcherConfigService,
-    @Optional()
-    @Inject(LUIGI_NODE_CHANGE_HOOK_SERVICE_INJECTION_TOKEN)
-    private nodeChangeHookConfigService: NodeChangeHookConfigService,
-    private nodesProcessingService: NodesProcessingService,
-    private headerBarService: HeaderBarService,
-  ) {}
+  private envConfigService = inject(EnvConfigService);
+  private luigiNodesService = inject(LuigiNodesService);
+  private intentNavigationService = inject(IntentNavigationService);
+  private navigationGlobalContextConfigService = inject(
+    GlobalContextConfigService,
+  );
+  private userProfileConfigService = inject<UserProfileConfigService>(
+    LUIGI_USER_PROFILE_CONFIG_SERVICE_INJECTION_TOKEN as any,
+    { optional: true },
+  );
+  private appSwitcherConfigService = inject<AppSwitcherConfigService>(
+    LUIGI_APP_SWITCHER_CONFIG_SERVICE_INJECTION_TOKEN as any,
+    { optional: true },
+  );
+  private nodeChangeHookConfigService = inject<NodeChangeHookConfigService>(
+    LUIGI_NODE_CHANGE_HOOK_SERVICE_INJECTION_TOKEN as any,
+    { optional: true },
+  );
+  private nodesProcessingService = inject(NodesProcessingService);
+  private headerBarService = inject(HeaderBarService);
 
   async getNavigationConfig(childrenByEntity: Record<string, LuigiNode[]>) {
     const envConfig = await this.envConfigService.getEnvConfig();

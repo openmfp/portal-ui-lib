@@ -3,8 +3,15 @@ import { I18nService } from '../i18n.service';
 import { EnvConfigService } from '../portal';
 import { VPNService } from './vpn.service';
 import { TestBed } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MockedObject } from 'vitest';
+import {
+  MockedObject,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import { mock } from 'vitest-mock-extended';
 
 describe('VPNService', () => {

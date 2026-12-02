@@ -328,7 +328,7 @@ describe('NodesProcessingService', () => {
       vi.spyOn(
         localConfigurationService,
         'replaceServerNodesWithLocalOnes',
-      ).mockImplementation((nodes: LuigiNode[], entities: string[]) => {
+      ).mockImplementation((nodes: LuigiNode[]) => {
         return Promise.resolve(nodes);
       });
     });
@@ -413,10 +413,12 @@ describe('NodesProcessingService', () => {
 
       // Assert
       expect(Array.isArray(rootNode.children)).toBeFalsy();
-      // @ts-ignore
-      expect(Array.isArray(rootNode.children({}).children)).toBeFalsy();
-      // @ts-ignore
-      const entity = await rootNode.children({});
+      expect(
+        Array.isArray(
+          (rootNode.children as (context?: any) => any)({}).children,
+        ),
+      ).toBeFalsy();
+      const entity = await (rootNode.children as (context?: any) => any)({});
       const entityChildren = await entity[0].children({});
       expect(entityChildren.length).toBe(projectChildren.length + 1);
       expect(entityChildren[0].pathSegment).toEqual('directChild1');
@@ -568,8 +570,9 @@ describe('NodesProcessingService', () => {
 
       service.applyEntityChildrenRecursively(rootNode, childrenByEntity, '');
 
-      // @ts-ignore
-      const rootChildren = await rootNode.children({});
+      const rootChildren = await (rootNode.children as (context?: any) => any)(
+        {},
+      );
       expect(rootChildren).toMatchObject([
         { pathSegment: 'directChild1' },
         { pathSegment: 'entityChild1' },
@@ -591,8 +594,9 @@ describe('NodesProcessingService', () => {
 
       service.applyEntityChildrenRecursively(rootNode, {}, '');
 
-      // @ts-ignore
-      const rootChildren = await rootNode.children({});
+      const rootChildren = await (rootNode.children as (context?: any) => any)(
+        {},
+      );
 
       expect(vpnService.whenReady).toHaveBeenCalled();
       expect(vpnService.applyNetworkVisibility).toHaveBeenCalledWith(

@@ -3,7 +3,7 @@ import { UrlHandlingStrategy, UrlTree } from '@angular/router';
 export class PreserveQueryParamsUrlHandlingStrategy implements UrlHandlingStrategy {
   private readonly authErrorParams = ['error', 'errorDescription'];
 
-  shouldProcessUrl(url: UrlTree): boolean {
+  shouldProcessUrl(_url: UrlTree): boolean {
     return true;
   }
 
@@ -11,7 +11,7 @@ export class PreserveQueryParamsUrlHandlingStrategy implements UrlHandlingStrate
     return url;
   }
 
-  merge(newUrlPart: UrlTree, wholeUrl: UrlTree): UrlTree {
+  merge(newUrlPart: UrlTree, _wholeUrl: UrlTree): UrlTree {
     const routerHasNoQueryParams =
       !newUrlPart.queryParams ||
       Object.keys(newUrlPart.queryParams).length === 0;

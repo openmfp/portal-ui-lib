@@ -1,7 +1,7 @@
 import { LUIGI_CUSTOM_MESSAGE_LISTENERS_INJECTION_TOKEN } from '../../injection-tokens';
 import { CustomMessageListener } from './custom-message-listener';
 import { ReloadLuigiConfigListener } from './custom-message-listeners/reload-luigi-config.listener';
-import { Inject, Injectable, Optional } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 export type MessageListener = (msg: any, mf: any, mfNodes: any) => void;
 
@@ -18,14 +18,15 @@ export interface MessageListeners {
   providedIn: 'root',
 })
 export class CustomMessageListenersService {
+  private messageListeners = inject(ReloadLuigiConfigListener);
+  private customMessageListeners = inject<CustomMessageListener[]>(
+    LUIGI_CUSTOM_MESSAGE_LISTENERS_INJECTION_TOKEN as any,
+    { optional: true },
+  );
+
   private readonly listeners: CustomMessageListener[];
 
-  constructor(
-    private messageListeners: ReloadLuigiConfigListener,
-    @Optional()
-    @Inject(LUIGI_CUSTOM_MESSAGE_LISTENERS_INJECTION_TOKEN)
-    private customMessageListeners: CustomMessageListener[],
-  ) {
+  constructor() {
     this.listeners = [
       this.messageListeners,
       ...(this.customMessageListeners || []).filter((l) => !!l),

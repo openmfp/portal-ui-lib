@@ -17,7 +17,9 @@ export const localDevelopmentSettingsLocalStorage = {
       localDevelopmentSettingsFromLocalStore = localStorage.getItem(
         localStorageKey || LocalStorageKeys.LOCAL_DEVELOPMENT_SETTINGS,
       );
-      localStorageKey && localStorage.removeItem(localStorageKey);
+      if (localStorageKey) {
+        localStorage.removeItem(localStorageKey);
+      }
     } catch (e) {
       console.warn('localStorage is not available:', e);
       return null;

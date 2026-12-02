@@ -5,8 +5,6 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class NodeSortingService {
-  constructor() {}
-
   markEntityRootChildren(nodes: LuigiNode[]) {
     nodes.forEach((child) => {
       child._entityRootChild = true;

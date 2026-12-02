@@ -25,7 +25,7 @@ describe('StaticSettingsConfigServiceImpl', () => {
     i18nServiceMock = mock();
     luigiCoreServiceMock = mock();
     customStaticSettingsConfigServiceMock = mock();
-    interceptFunction = () => {};
+    interceptFunction = () => undefined;
     iframeServiceMock.iFrameCreationInterceptor.mockReturnValue(
       interceptFunction,
     );

@@ -10,6 +10,7 @@ import { RoutingConfigServiceImpl } from '../../services/luigi-config/routing-co
 import { Component, OnInit, inject } from '@angular/core';
 
 @Component({
+  selector: 'app-luigi',
   standalone: true,
   template: '',
 })

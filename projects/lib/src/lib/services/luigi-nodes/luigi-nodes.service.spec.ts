@@ -33,7 +33,7 @@ describe('LuigiNodesService', () => {
     localConfigurationServiceMock = mock();
     localConfigurationServiceMock.getLocalNodes.mockResolvedValue([]);
     localConfigurationServiceMock.replaceServerNodesWithLocalOnes.mockImplementation(
-      async (serverLuigiNodes: LuigiNode[], currentEntities: string[]) => {
+      async (serverLuigiNodes: LuigiNode[]) => {
         return serverLuigiNodes;
       },
     );
@@ -80,14 +80,6 @@ describe('LuigiNodesService', () => {
       id: 'testEntity',
       dynamicFetchId: 'testEntityType',
     };
-
-    const mockExistingChildren: LuigiNode[] = [
-      {
-        pathSegment: 'existing1',
-        label: 'Existing Node 1',
-        context: {} as NodeContext,
-      },
-    ];
 
     const mockServiceProvider: ServiceProvider = {
       name: 'name',
@@ -173,7 +165,7 @@ describe('LuigiNodesService', () => {
         notFoundError,
       );
 
-      const result = await service.retrieveEntityChildren(mockEntityDefinition);
+      await service.retrieveEntityChildren(mockEntityDefinition);
 
       expect(
         errorComponentConfig.handleEntityRetrievalError,
@@ -185,9 +177,9 @@ describe('LuigiNodesService', () => {
       vi.spyOn(configService, 'getEntityConfig').mockRejectedValue(
         genericError,
       );
-      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
-      const result = await service.retrieveEntityChildren(mockEntityDefinition);
+      await service.retrieveEntityChildren(mockEntityDefinition);
 
       expect(
         errorComponentConfig.handleEntityRetrievalError,
@@ -196,7 +188,7 @@ describe('LuigiNodesService', () => {
 
     it('should show alert if error component config is not provided', async () => {
       errorComponentConfig.handleEntityRetrievalError = undefined;
-      const result = await service.retrieveEntityChildren(mockEntityDefinition);
+      await service.retrieveEntityChildren(mockEntityDefinition);
       expect(luigiCoreService.showAlert).toHaveBeenCalledWith({
         text: 'Could not retrieve nodes for entity: testEntityType',
         type: 'error',
@@ -244,34 +236,6 @@ describe('LuigiNodesService', () => {
         id: 'id',
         dynamicFetchId: 'someEntity',
       };
-      const existingChildren: LuigiNode[] = [];
-      const parentEntityPath = 'parent';
-      const additionalContext = { someContext: 'value' };
-
-      const serviceProviderServiceSpy = vi
-        .spyOn(configService, 'getEntityConfig')
-        .mockRejectedValue(new Error('Some other error'));
-
-      await service.retrieveEntityChildren(entityDefinition, additionalContext);
-
-      expect(serviceProviderServiceSpy).toHaveBeenCalledWith(
-        'someEntity',
-        additionalContext,
-      );
-      expect(console.warn).toHaveBeenCalledWith(
-        'Could not retrieve nodes for entity: someEntity, error: ',
-        expect.any(Error),
-      );
-    });
-
-    it('should handle other errors when retrieving configs for entity', async () => {
-      console.warn = vi.fn();
-      const entityDefinition: EntityDefinition = {
-        id: 'id',
-        dynamicFetchId: 'someEntity',
-      };
-      const existingChildren: LuigiNode[] = [];
-      const parentEntityPath = 'parent';
       const additionalContext = { someContext: 'value' };
 
       const serviceProviderServiceSpy = vi
@@ -350,15 +314,14 @@ describe('LuigiNodesService', () => {
         .spyOn(configService, 'getPortalConfig')
         .mockRejectedValue(new Error(errorMessage));
 
-      try {
-        await service.retrieveChildrenByEntity();
-      } catch (e) {
-        expect(serviceProviderServiceSpy).toHaveBeenCalled();
-        expect(consoleWarnSpy).toHaveBeenCalledWith(
-          'Could not retrieve nodes, error: ',
-          expect.any(Error),
-        );
-      }
+      await expect(service.retrieveChildrenByEntity()).rejects.toThrow(
+        errorMessage,
+      );
+      expect(serviceProviderServiceSpy).toHaveBeenCalled();
+      expect(consoleWarnSpy).toHaveBeenCalledWith(
+        'Could not retrieve nodes, error: ',
+        expect.any(Error),
+      );
     });
 
     describe('categories', () => {

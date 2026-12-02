@@ -3,7 +3,7 @@ import { EnvironmentInjector } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 vi.mock('@angular/elements', () => ({
-  createCustomElement: vi.fn().mockReturnValue(() => () => {}),
+  createCustomElement: vi.fn().mockReturnValue(() => () => undefined),
 }));
 
 describe('provideLuigiWebComponents', () => {

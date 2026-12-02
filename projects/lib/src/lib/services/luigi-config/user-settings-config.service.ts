@@ -336,7 +336,8 @@ export class UserSettingsConfigService {
         ...(await this.dependenciesVersionsService.read()),
         ...versions,
       };
-    } catch (error) {}
-    return versions;
+    } catch {
+      return versions;
+    }
   }
 }

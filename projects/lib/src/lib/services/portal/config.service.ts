@@ -1,24 +1,22 @@
 import { EntityConfig, PortalConfig } from '../../models';
 import { RequestHeadersService } from '../request-headers.service';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConfigService {
+  private http = inject(HttpClient);
+  private requestHeadersService = inject(RequestHeadersService);
+
   private portalConfigCachePromise: Promise<PortalConfig> | undefined;
 
   private entityConfigCache: Record<
     string /* entity */,
     Record<string /* ctx */, Promise<EntityConfig>>
   > = {};
-
-  constructor(
-    private http: HttpClient,
-    private requestHeadersService: RequestHeadersService,
-  ) {}
 
   async getPortalConfig(): Promise<PortalConfig> {
     if (this.portalConfigCachePromise) {

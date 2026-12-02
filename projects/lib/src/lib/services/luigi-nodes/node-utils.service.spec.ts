@@ -1,6 +1,7 @@
 import { LuigiNode, NodeContext } from '../../models';
 import { LuigiCoreService } from '../luigi-core.service';
 import { NodeUtilsService } from './node-utils.service';
+import { TestBed } from '@angular/core/testing';
 import { MockedObject } from 'vitest';
 
 describe('NodeUtilsService', () => {
@@ -13,7 +14,13 @@ describe('NodeUtilsService', () => {
       getGlobalContext: vi.fn(),
     } as unknown as MockedObject<LuigiCoreService>;
 
-    service = new NodeUtilsService(mockLuigiCoreService);
+    TestBed.configureTestingModule({
+      providers: [
+        NodeUtilsService,
+        { provide: LuigiCoreService, useValue: mockLuigiCoreService },
+      ],
+    });
+    service = TestBed.inject(NodeUtilsService);
   });
 
   it('should be created', () => {

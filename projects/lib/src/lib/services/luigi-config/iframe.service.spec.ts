@@ -18,7 +18,9 @@ describe('IframeService', () => {
   beforeEach(() => {
     service = TestBed.inject(IframeService);
     luigiCoreService = TestBed.inject(LuigiCoreService);
-    vi.spyOn(luigiCoreService, 'getConfigValue').mockImplementation(() => {});
+    vi.spyOn(luigiCoreService, 'getConfigValue').mockImplementation(
+      () => undefined,
+    );
     interceptor = service.iFrameCreationInterceptor();
   });
 
