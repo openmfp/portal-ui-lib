@@ -131,7 +131,10 @@ describe('VPNService', () => {
     expect(converted.networkVisibility).toBeUndefined();
     expect(converted.visibleForPlugin).toBeUndefined();
     expect(converted.children).toEqual([]);
-    expect(converted.statusBadge).toEqual({ label: 'VPN', type: 'informative' });
+    expect(converted.statusBadge).toEqual({
+      label: 'VPN',
+      type: 'informative',
+    });
     expect(converted.pathSegment).toBe('extension');
   });
 
@@ -151,7 +154,10 @@ describe('VPNService', () => {
     };
     const converted = service.applyNetworkVisibility(node);
 
-    expect(converted.statusBadge).toEqual({ label: 'BETA', type: 'informative' });
+    expect(converted.statusBadge).toEqual({
+      label: 'BETA',
+      type: 'informative',
+    });
   });
 
   it('honours setVPN overrides', async () => {

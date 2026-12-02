@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
-import { basename, join, resolve } from 'path';
 import { readdirSync, rmSync } from 'fs';
+import { basename, join, resolve } from 'path';
 
 const dist = resolve('dist-wc/assets');
 const entry = join(dist, 'main.js');

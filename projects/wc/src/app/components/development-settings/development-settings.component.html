@@ -57,14 +57,15 @@
       </div>
       <div class="config-list">
         <ui5-list class="config-list-wrapper" separators="Inner">
-          @for (
-            item of configs();
-            track item.url;
-            let ind = $index
-          ) {
+          @for (item of configs(); track item.url; let ind = $index) {
             <ui5-li-custom class="config-list-item">
               <div class="list-item-row">
-                <span class="list-item-text" [class.list-item-text--inactive]="item.active === false" title="{{ item.url }}">{{ item.url }}</span>
+                <span
+                  class="list-item-text"
+                  [class.list-item-text--inactive]="item.active === false"
+                  title="{{ item.url }}"
+                  >{{ item.url }}</span
+                >
                 <ui5-switch
                   [checked]="item.active !== false"
                   (change)="toggleUrl(ind)"
@@ -78,7 +79,6 @@
                 ></ui5-button>
               </div>
             </ui5-li-custom>
-
           }
         </ui5-list>
       </div>

@@ -51,7 +51,10 @@
   .no-vpn-illustration {
     width: 10rem;
     aspect-ratio: 1;
-    background-image: var(--mfp-no-vpn-illustration-dialog, var(--mfp-no-vpn-illustration-scene));
+    background-image: var(
+      --mfp-no-vpn-illustration-dialog,
+      var(--mfp-no-vpn-illustration-scene)
+    );
   }
 
   .info {
@@ -63,7 +66,10 @@
   .no-vpn-illustration {
     width: 8rem;
     aspect-ratio: 1;
-    background-image: var(--mfp-no-vpn-illustration-spot, var(--mfp-no-vpn-illustration-scene));
+    background-image: var(
+      --mfp-no-vpn-illustration-spot,
+      var(--mfp-no-vpn-illustration-scene)
+    );
   }
 
   .info {

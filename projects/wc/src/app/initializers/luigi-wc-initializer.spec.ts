@@ -34,7 +34,8 @@ describe('provideLuigiWebComponents', () => {
   it('should register all web components on initialization', () => {
     Object.defineProperty(document, 'currentScript', {
       value: {
-        getAttribute: () => 'http://localhost:12345/main.js#development-settings',
+        getAttribute: () =>
+          'http://localhost:12345/main.js#development-settings',
       },
       writable: true,
       configurable: true,
@@ -45,6 +46,8 @@ describe('provideLuigiWebComponents', () => {
     });
     TestBed.inject(EnvironmentInjector);
 
-    expect((window as any).Luigi._registerWebcomponent).toHaveBeenCalledTimes(4);
+    expect((window as any).Luigi._registerWebcomponent).toHaveBeenCalledTimes(
+      4,
+    );
   });
 });

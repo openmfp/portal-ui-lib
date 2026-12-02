@@ -52,5 +52,9 @@ export const registerLuigiWebComponents = (
 export const getSrc = (): string => {
   // Fallback chain: currentScript.src → capturedSrc → import.meta.url
   // import.meta.url is always defined in ES modules, so this will always return a valid string
-  return document.currentScript?.getAttribute('src') ?? _capturedSrc ?? import.meta.url;
+  return (
+    document.currentScript?.getAttribute('src') ??
+    _capturedSrc ??
+    import.meta.url
+  );
 };

@@ -1,4 +1,8 @@
-import { ErrorScreenComponent, LogoutComponent, LuigiComponent } from './components';
+import {
+  ErrorScreenComponent,
+  LogoutComponent,
+  LuigiComponent,
+} from './components';
 import { Routes } from '@angular/router';
 
 export const portalRouts: Routes = [

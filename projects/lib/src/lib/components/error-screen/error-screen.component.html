@@ -17,7 +17,9 @@
             [attr.open]="expandedByDefault() ? '' : null"
             data-e2e="error-details"
           >
-            <summary data-e2e="error-details-toggle">{{ errorDetailsLabel() }}</summary>
+            <summary data-e2e="error-details-toggle">
+              {{ errorDetailsLabel() }}
+            </summary>
             @if (code()) {
               <span data-e2e="error-code">{{ code() }}</span>
             }

@@ -119,7 +119,9 @@ export class DevelopmentSettingsComponent implements OnInit {
 
   toggleUrl(index: number) {
     this.configs.update((configs) =>
-      configs.map((c, i) => (i === index ? { ...c, active: c.active === false } : c)),
+      configs.map((c, i) =>
+        i === index ? { ...c, active: c.active === false } : c,
+      ),
     );
     this.saveDevelopmentSettings();
   }

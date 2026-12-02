@@ -55,8 +55,12 @@ export class NoVPNHandlingComponent implements OnInit {
     this.i18nService.translationTable = this.context().translationTable;
     return {
       title: this.i18nService.getTranslation('VPN_NEEDED_PAGE_TITLE'),
-      description: this.i18nService.getTranslation('VPN_NEEDED_PAGE_DESCRIPTION'),
-      retryButton: this.i18nService.getTranslation('VPN_NEEDED_PAGE_RETRY_BUTTON'),
+      description: this.i18nService.getTranslation(
+        'VPN_NEEDED_PAGE_DESCRIPTION',
+      ),
+      retryButton: this.i18nService.getTranslation(
+        'VPN_NEEDED_PAGE_RETRY_BUTTON',
+      ),
     };
   }
 }
