@@ -9,3 +9,10 @@ the release workflow. Earlier releases predate this process; see the
 [releases](https://github.com/openmfp/portal-ui-lib/releases) for details.
 
 <!-- git-cliff:insert -->
+
+## [0.199.40] - 2026-12-08
+
+### Bug Fixes
+
+- _(deps)_ Resolve npm audit and Dependabot vulnerabilities (#815)
+- _(deps)_ Update dependency @jmespath-community/jmespath to ^1.6.0 (#814)
