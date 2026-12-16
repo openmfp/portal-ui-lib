@@ -54,37 +54,30 @@ describe('StaticSettingsConfigServiceImpl', () => {
   });
 
   describe('getStaticSettingsConfig', () => {
-    it.each([false, true])(
-      'should return the correct configuration with MFP logo when Vega is %s',
-      async (vegaEnabled) => {
-        luigiCoreServiceMock.isFeatureToggleActive.mockReturnValue(vegaEnabled);
-        const config = await service.getStaticSettingsConfig();
+    it('should return the correct configuration with MFP logo', async () => {
+      const config = await service.getStaticSettingsConfig();
 
-        expect(config).toEqual({
-          header: {
-            title: 'OpenMFP Portal',
-            logo: 'assets/images/logo.png',
-            favicon: 'assets/images/favicon.ico',
-          },
-          experimental: {
-            globalNav: true,
-          },
-          ...(vegaEnabled
-            ? { profileType: 'vega', sideNav: { style: 'vega' } }
-            : {}),
-          responsiveNavigation: 'Fiori3',
-          globalSideNavigation: true,
-          featureToggles: {
-            queryStringParam: 'ft',
-          },
-          appLoadingIndicator: {
-            hideAutomatically: true,
-          },
-          iframeCreationInterceptor: interceptFunction,
-          customTranslationImplementation: i18nServiceMock,
-        });
-      },
-    );
+      expect(config).toEqual({
+        header: {
+          title: 'OpenMFP Portal',
+          logo: 'assets/images/logo.png',
+          favicon: 'assets/images/favicon.ico',
+        },
+        experimental: {
+          globalNav: true,
+        },
+        responsiveNavigation: 'Fiori3',
+        globalSideNavigation: true,
+        featureToggles: {
+          queryStringParam: 'ft',
+        },
+        appLoadingIndicator: {
+          hideAutomatically: true,
+        },
+        iframeCreationInterceptor: interceptFunction,
+        customTranslationImplementation: i18nServiceMock,
+      });
+    });
 
     it('should merge and override default config with custom settings', async () => {
       const customConfig = {
@@ -94,10 +87,9 @@ describe('StaticSettingsConfigServiceImpl', () => {
           favicon: 'assets/custom-favicon.ico',
         },
         experimental: {
-          btpToolLayout: true,
+          globalNav: false,
           customFeature: true,
         },
-        btpToolLayout: true,
         additionalSetting: 'value',
       };
 
@@ -114,10 +106,9 @@ describe('StaticSettingsConfigServiceImpl', () => {
           favicon: 'assets/custom-favicon.ico',
         },
         experimental: {
-          btpToolLayout: true,
+          globalNav: false,
           customFeature: true,
         },
-        btpToolLayout: true,
         responsiveNavigation: 'Fiori3',
         globalSideNavigation: true,
         featureToggles: {
