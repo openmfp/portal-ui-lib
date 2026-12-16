@@ -67,10 +67,8 @@ describe('StaticSettingsConfigServiceImpl', () => {
             favicon: 'assets/images/favicon.ico',
           },
           experimental: {
-            btpToolLayout: false,
             globalNav: true,
           },
-          btpToolLayout: false,
           ...(vegaEnabled
             ? { profileType: 'vega', sideNav: { style: 'vega' } }
             : {}),
