@@ -29,7 +29,7 @@ export class StaticSettingsConfigServiceImpl implements StaticSettingsConfigServ
     const favicon = 'assets/images/favicon.ico';
 
     let designConfig: Record<string, unknown> = {
-      btpToolLayout: true,
+      btpToolLayout: false,
     };
     if (this.luigiCoreService.isFeatureToggleActive('vega-design')) {
       designConfig = {
@@ -47,7 +47,7 @@ export class StaticSettingsConfigServiceImpl implements StaticSettingsConfigServ
       },
       globalSideNavigation: true,
       experimental: {
-        btpToolLayout: true,
+        btpToolLayout: false,
         globalNav: true,
       },
 
