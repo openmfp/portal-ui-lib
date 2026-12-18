@@ -64,10 +64,8 @@ describe('StaticSettingsConfigServiceImpl', () => {
           favicon: 'assets/images/favicon.ico',
         },
         experimental: {
-          btpToolLayout: true,
           globalNav: true,
         },
-        btpToolLayout: true,
         responsiveNavigation: 'Fiori3',
         globalSideNavigation: true,
         featureToggles: {
@@ -89,7 +87,7 @@ describe('StaticSettingsConfigServiceImpl', () => {
           favicon: 'assets/custom-favicon.ico',
         },
         experimental: {
-          btpToolLayout: false,
+          globalNav: false,
           customFeature: true,
         },
         additionalSetting: 'value',
@@ -108,10 +106,9 @@ describe('StaticSettingsConfigServiceImpl', () => {
           favicon: 'assets/custom-favicon.ico',
         },
         experimental: {
-          btpToolLayout: false,
+          globalNav: false,
           customFeature: true,
         },
-        btpToolLayout: true,
         responsiveNavigation: 'Fiori3',
         globalSideNavigation: true,
         featureToggles: {
