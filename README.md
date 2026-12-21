@@ -1,47 +1,61 @@
 # Portal UI Library
 
-<!-- CI trigger -->
-
 ![Build Status](https://github.com/openmfp/portal-ui-lib/actions/workflows/pipeline.yaml/badge.svg)
 [![REUSE status](https://api.reuse.software/badge/github.com/openmfp/portal-ui-lib)](https://api.reuse.software/info/github.com/openmfp/portal-ui-lib)
 
-This library helps you to set up your angular project consuming [Luigi](https://luigi-project.io/) configuration.
+The `@openmfp/portal-ui-lib` library helps you set up an Angular project that consumes [Luigi](https://luigi-project.io/) configuration.
 
-The main features of this library are:
+The main features of the library are:
 
-- Enable dynamic Luigi configuration consumption in a microfrontend.
-- Provide authentication capabilities with Auth Server
-- Dynamic development capabilities by embedding your locally running microfrontend into a Luigi frame.
+- It enables dynamic Luigi configuration consumption in a micro frontend.
+- It provides authentication capabilities with an Auth Server.
+- It supports dynamic development by embedding your locally running micro frontend into a Luigi frame.
 
 ## Table of Contents
 
 - [Portal UI Library](#portal-ui-library)
   - [Table of Contents](#table-of-contents)
-  - [Getting Started](#getting-started)
-    - [Dependencies](#dependencies)
-    - [Angular Configuration](#angular-configuration)
-  - [Import the Portal providers and Bootstrap the app with PortalComponent](#import-the-portal-providers-and-bootstrap-the-app-with-portalcomponent)
-  - [Update index html file of the project](#update-index-html-file-of-the-project)
-  - [Implement the Custom Services](#implement-the-custom-services)
-  - [Configure Proxy for Backend REST Calls](#configure-proxy-for-backend-rest-calls)
-  - [Start your Project](#start-your-project)
-  - [Local Extension Development](#local-extension-development)
-  - [Requirements](#requirements)
-  - [Contributing](#contributing)
-  - [Code of Conduct](#code-of-conduct)
-  - [Licensing](#licensing)
+  - [Set up an Angular portal with portal-ui-lib](#set-up-an-angular-portal-with-portal-ui-lib)
+    - [Step 1 of setting up the portal: install portal-ui-lib and the Luigi npm dependencies](#step-1-of-setting-up-the-portal-install-portal-ui-lib-and-the-luigi-npm-dependencies)
+    - [Step 2 of setting up the portal: copy the Luigi core and portal-ui-lib assets in angular.json](#step-2-of-setting-up-the-portal-copy-the-luigi-core-and-portal-ui-lib-assets-in-angularjson)
+    - [Step 3 of setting up the portal: register providePortal and bootstrap PortalComponent in main.ts](#step-3-of-setting-up-the-portal-register-provideportal-and-bootstrap-portalcomponent-in-maints)
+    - [Step 4 of setting up the portal: add the Luigi script, styles and app-portal tag to index.html](#step-4-of-setting-up-the-portal-add-the-luigi-script-styles-and-app-portal-tag-to-indexhtml)
+    - [Step 5 of setting up the portal: implement the custom services](#step-5-of-setting-up-the-portal-implement-the-custom-services)
+    - [Step 6 of setting up the portal: configure the proxy for /rest calls to portal-server-lib](#step-6-of-setting-up-the-portal-configure-the-proxy-for-rest-calls-to-portal-server-lib)
+    - [Step 7 of setting up the portal: run the portal UI locally with portal-server-lib](#step-7-of-setting-up-the-portal-run-the-portal-ui-locally-with-portal-server-lib)
+  - [Local extension development with portal-ui-lib: set up a local instance of your application](#local-extension-development-with-portal-ui-lib-set-up-a-local-instance-of-your-application)
+  - [Node.js and npm requirements for portal-ui-lib](#nodejs-and-npm-requirements-for-portal-ui-lib)
+  - [Contributing to openMFP portal-ui-lib](#contributing-to-openmfp-portal-ui-lib)
+  - [Code of Conduct for contributing to openMFP portal-ui-lib](#code-of-conduct-for-contributing-to-openmfp-portal-ui-lib)
+  - [Licensing of openMFP portal-ui-lib](#licensing-of-openmfp-portal-ui-lib)
 
-## Getting Started
+## Set up an Angular portal with portal-ui-lib
 
-### Dependencies
+To set up an Angular portal with `@openmfp/portal-ui-lib`, follow these steps in order:
 
-Besides putting the `@openmfp/portal-ui-lib` dependency into the `package.json` be sure as well to include the `@luigi-project/core`
-and `@luigi-project/plugin-auth-oauth2` in proper versions (along with any other dependency required).
+1. [Install `@openmfp/portal-ui-lib` and the Luigi npm dependencies](#step-1-of-setting-up-the-portal-install-portal-ui-lib-and-the-luigi-npm-dependencies).
+2. [Copy the Luigi core and portal-ui-lib assets in `angular.json`](#step-2-of-setting-up-the-portal-copy-the-luigi-core-and-portal-ui-lib-assets-in-angularjson).
+3. [Register `providePortal` and bootstrap `PortalComponent` in `main.ts`](#step-3-of-setting-up-the-portal-register-provideportal-and-bootstrap-portalcomponent-in-maints).
+4. [Add the Luigi script, the Luigi styles and the `<app-portal>` tag to `index.html`](#step-4-of-setting-up-the-portal-add-the-luigi-script-styles-and-app-portal-tag-to-indexhtml).
+5. [Implement the custom services](#step-5-of-setting-up-the-portal-implement-the-custom-services).
+6. [Configure the proxy for `/rest` calls to portal-server-lib](#step-6-of-setting-up-the-portal-configure-the-proxy-for-rest-calls-to-portal-server-lib).
+7. [Run the portal UI locally with portal-server-lib](#step-7-of-setting-up-the-portal-run-the-portal-ui-locally-with-portal-server-lib).
 
-### Angular Configuration
+### Step 1 of setting up the portal: install portal-ui-lib and the Luigi npm dependencies
 
-Configure the angular build process (in the `angular.json` file) to include the content of the Luigi core project and assets
-from `@openmfp/portal-ui-lib` library into the project assets, as shown below:
+When you set up an Angular portal with `@openmfp/portal-ui-lib`, add the `@openmfp/portal-ui-lib` dependency to the `package.json` of your project. Also add the following dependencies in versions that are compatible with `@openmfp/portal-ui-lib`:
+
+- `@luigi-project/core`
+- `@luigi-project/plugin-auth-oauth2`
+
+Add any other dependencies that your project requires as well.
+
+### Step 2 of setting up the portal: copy the Luigi core and portal-ui-lib assets in angular.json
+
+When you set up an Angular portal with `@openmfp/portal-ui-lib`, configure the Angular build process in the `angular.json` file so that it copies the following content into the project assets:
+
+- the content of the Luigi core project (`node_modules/@luigi-project/core`) to `/luigi-core`
+- the assets of the `@openmfp/portal-ui-lib` library (`node_modules/@openmfp/portal-ui-lib/assets/`) to `/assets/`
 
 ```
 {
@@ -57,22 +71,20 @@ from `@openmfp/portal-ui-lib` library into the project assets, as shown below:
       "glob": "**",
       "input": "node_modules/@openmfp/portal-ui-lib/assets/",
       "output": "/assets/"
-    },
-  ]
+    }
     // ... other configured assets
   ]
-
 }
 ```
 
-## Import the Portal providers and Bootstrap the app with PortalComponent
+### Step 3 of setting up the portal: register providePortal and bootstrap PortalComponent in main.ts
 
-First you have to import the `providePortal` and bootstrap the `PortalComponent` in your `main.ts` file.
-To do this call `providePortal(portalOptions)` method, which takes the `PortalOptions` object as an argument,
-inside the providers section of the application configuration. It is important to note that the `providePortal(portalOptions)` should be imported after any app specific
-routing providers (e.g. `provideRouter(appRoutes)`).
+When you set up an Angular portal with `@openmfp/portal-ui-lib`, import `providePortal` and bootstrap the `PortalComponent` in your `main.ts` file:
 
-The result may look like this:
+1. Call the `providePortal(portalOptions)` method inside the `providers` section of the application configuration. The method takes a `PortalOptions` object as an argument.
+2. List `providePortal(portalOptions)` after any app-specific routing providers (for example `provideRouter(appRoutes)`) in the `providers` array. This order is important.
+
+The result may look like this. `AnyRequiredModule` is a placeholder for the modules that your application requires:
 
 ```ts
 import { appRoutes } from './app/app-routes';
@@ -92,7 +104,7 @@ const portalOptions: PortalOptions = {
 bootstrapApplication(PortalComponent, {
   providers: [
     provideRouter(appRoutes),
-    importProvidersFrom(AnyRequiredModule),
+    importProvidersFrom(AnyRequiredModule), // replace with your modules
     providePortal(portalOptions),
 
     // ... any other providers imports
@@ -100,13 +112,13 @@ bootstrapApplication(PortalComponent, {
 });
 ```
 
-## Update index html file of the project
+### Step 4 of setting up the portal: add the Luigi script, styles and app-portal tag to index.html
 
-The next step in order to have the portal working is to update the `index.html` file with the inclusion of:
+When you set up an Angular portal with `@openmfp/portal-ui-lib`, update the `index.html` file of your project so that the portal works. The file must include:
 
 - the `/luigi-core/luigi.js` script,
 - the `/luigi-core/luigi_horizon.css` styles,
-- and placing the `<app-portal></app-portal>` html tag inside the html body.
+- the `<app-portal></app-portal>` HTML tag inside the HTML body.
 
 Below is an example:
 
@@ -128,17 +140,16 @@ Below is an example:
 </html>
 ```
 
-### Implement the Custom Services
+### Step 5 of setting up the portal: implement the custom services
 
-The library comes with a set of services that can be used to customize the portal behavior.
-Please visit the [Frontend configuration - Extended Guide](https://openmfp.org/documentation/extended-guide/frontend-configuration/)
+The `@openmfp/portal-ui-lib` library comes with a set of services that you can implement to customize the behavior of your Angular portal.
+Visit the [Frontend configuration - Extended Guide](https://openmfp.org/documentation/extended-guide/frontend-configuration/)
 to get familiar with the configuration options and how to use them.
 
-### Configure Proxy for Backend REST Calls
+### Step 6 of setting up the portal: configure the proxy for /rest calls to portal-server-lib
 
-The library executes rest calls `"/rest/**"` against backend running with the library [portal-server-lib](https://github.com/openmfp/portal-server-lib?tab=readme-ov-file#portal-server-library).
-In order for the calls to reach your backend the `proxy.config.json` needs to be provided,
-with the target reaching the place where and on what port the backend is running `"target": "http://localhost:3000"`.
+The `@openmfp/portal-ui-lib` frontend executes REST calls to `"/rest/**"` against a backend that runs with the library [portal-server-lib](https://github.com/openmfp/portal-server-lib?tab=readme-ov-file#portal-server-library).
+For these calls to reach your backend, you need to provide a `proxy.config.json` file. Set `"target"` to the URL and port on which your portal-server-lib backend is running, for example `"target": "http://localhost:3000"`.
 
 ```json
 {
@@ -151,7 +162,7 @@ with the target reaching the place where and on what port the backend is running
 }
 ```
 
-The proxy file needs to be indicated in the file `angular.json` section `serve`:
+Reference the `proxy.config.json` file in the `serve` section of the `angular.json` file, using the `proxyConfig` option:
 
 ```json
 {
@@ -173,34 +184,35 @@ The proxy file needs to be indicated in the file `angular.json` section `serve`:
 }
 ```
 
-### Start your Project
+### Step 7 of setting up the portal: run the portal UI locally with portal-server-lib
 
-After finishing all the required steps you might want to check your integration with the library and run your local application.
-In order to do that, firstly you need to run the local server part of the portal,
-please follow the instruction provided [here](https://github.com/openmfp/portal-server-lib?tab=readme-ov-file#portal-server-library)
-Once the server is running execute your ui starting script (e.g. `ng serve --port 4300` ) remembering that the default localhost port
-should be `4300` otherwise you need to set the environment variable to expected `FRONTEND_PORT=ZZZZ` and restart the server.
+After you have installed `@openmfp/portal-ui-lib` and configured `angular.json`, `main.ts`, `index.html` and `proxy.config.json`, you can check your integration with the library by running your local application:
 
-## Local Extension Development
+1. Run the local server part of the portal, which is built with portal-server-lib. Follow the instructions provided [here](https://github.com/openmfp/portal-server-lib?tab=readme-ov-file#portal-server-library).
+2. Once the server is running, execute your UI start script, for example `ng serve --port 4300`.
 
-You can set up a local instance of your application.
+portal-server-lib expects the frontend on the default localhost port `4300`. If you use another port, set the environment variable `FRONTEND_PORT=<your port>` for the server and restart the server.
+
+## Local extension development with portal-ui-lib: set up a local instance of your application
+
+For local extension development with `@openmfp/portal-ui-lib`, you can set up a local instance of your application.
 This allows you to thoroughly test your application before you release it to production.
-Please follow our [local setup guide](./docs/readme-local-setup.md) for this task.
+Follow our [local setup guide](./docs/readme-local-setup.md) for this task.
 
-## Requirements
+## Node.js and npm requirements for portal-ui-lib
 
-The portal requires a installation of node.js and npm.
-Checkout the [package.json](package.json) for the required node version and dependencies.
+A portal built with `@openmfp/portal-ui-lib` requires an installation of Node.js and npm.
+Check the [package.json](package.json) for the required Node.js version and dependencies.
 
-## Contributing
+## Contributing to openMFP portal-ui-lib
 
-Please refer to the [CONTRIBUTING.md](CONTRIBUTING.md) file in this repository for instructions on how to contribute to openMFP.
+Refer to the [CONTRIBUTING.md](CONTRIBUTING.md) file in this repository for instructions on how to contribute to openMFP.
 
-## Code of Conduct
+## Code of Conduct for contributing to openMFP portal-ui-lib
 
-Please refer to the [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) file in this repository for information on the expected Code of Conduct for contributing to openMFP.
+Refer to the [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) file in this repository for information on the expected Code of Conduct for contributing to openMFP.
 
-## Licensing
+## Licensing of openMFP portal-ui-lib
 
 Copyright 2025 SAP SE or an SAP affiliate company and openMFP contributors. Please see our [LICENSE](LICENSE) for copyright and license information. Detailed information including third-party components and their licensing/copyright information is available [via the REUSE tool](https://api.reuse.software/info/github.com/openmfp/portal-ui-lib).
 
