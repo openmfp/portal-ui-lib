@@ -1,37 +1,48 @@
-# Local extension development
+# Local extension development: run a micro frontend locally inside a portal
 
-A development instance of the portal provides the capability to serve local frontend applications.
+A development instance of the portal can show micro frontends that run on your machine, next to the frontends it already hosts. You turn on the portal's **Local Development Mode**, give it the URL of your local `content-configuration.json`, and the portal loads your local frontend in place of, or in addition to, its own navigation nodes. This also works with a portal on another environment, for example production.
 
-## Consuming Local Content Configuration
+## Develop a micro frontend locally against a running portal: step by step
 
-In order to use your local `content-configuration.json` file on other environments (like production), you have to go to the located in the
-`Setting -> Development` form.
+1. Serve your micro frontend locally, together with its `content-configuration.json`. With Angular: put `content-configuration.json` into the `assets` folder and run the app on `localhost:4200`, so the file is served at `http://localhost:4200/assets/content-configuration.json`.
+2. In the portal, open the user menu (your initials in the top right corner) and choose **Settings**.
+3. Select **Development** (Local application development). The **Local Development Mode** form opens.
+4. Switch on **Is Development Mode Active?**.
+5. Under **Configuration URLs**, enter the URL where your content configuration is served, for example `http://localhost:4200/assets/content-configuration.json`, and choose **Add**. Add one URL per `content-configuration.json`.
+6. Optional: under **Service Provider Config**, add key/value pairs that your frontend should receive in its node context.
+7. Choose **Save**. The page reloads, and the portal requests `content-configuration.json` from every configured URL.
+8. Open the pages where your frontend is usually shown. The portal now shows your locally running version.
 
-![img_1.png](./img/img_1.png)
+## Local Development Mode settings in the portal
 
-Once in the `Local Development Mode` you can turn on and customise local development settings.
+The **Local Development Mode** form is under user menu → **Settings** → **Development**. Its fields:
 
-![img_2.png](./img/img_2.png)
+| Field                           | What it does                                                                                                                                                                                                                                                                                          |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Is Development Mode Active?** | Turns local development on. While it is on and the configuration is saved, the portal loads the content configurations from the Configuration URLs.                                                                                                                                                   |
+| **Configuration URLs**          | One or more URLs where a `content-configuration.json` is served, e.g. `http://localhost:4200/assets/content-configuration.json` or `http://localhost:4200/assets/content-configuration-global.json`. Use **Add** to add a URL, **Clear** to empty the input, and **×** to remove a URL from the list. |
+| **Service Provider Config**     | Key/value pairs that the portal adds to every Luigi node's context, see below.                                                                                                                                                                                                                        |
 
-### Development Mode Active
+**Save** stores the settings and reloads the page; **Cancel** closes the form without changes.
 
-If the `Development Mode Active` is turned on and the configuration saved, the development instance of the portal will look for a
-`content-configuration.json` files on provided URLs (more precisely for example the URL `http://localhost:4200/assets/content-configuration.json` is requested).
-The contents of this file are described in great detail at [nodes configuration and content-configuration](readme-nodes-configuration.md) document.
+## How the portal uses your local content-configuration.json
 
-### Configuration URLs
+When **Is Development Mode Active?** is on and the settings are saved, the development instance of the portal requests a `content-configuration.json` from each configured URL, for example `http://localhost:4200/assets/content-configuration.json`. The format of this file is described in [nodes configuration and content-configuration](readme-nodes-configuration.md).
 
-If the URL `http://localhost:4200/assets/content-configuration.json` returns a valid `content-configuration.json`,
-the nodes defined in the `content-configuration.json` will be added into the application or overwrite any already existing nodes.
-Nodes will be overwritten when the `entityType` and the `pathSegment` match an already present node.
-You can provide as many `content-configuration.json` as needed:
+If a URL returns a valid `content-configuration.json`, the portal adds the nodes it defines to the application. A local node overwrites an existing node when both have the same `entityType` and `pathSegment`. You can provide as many content configurations as you need: add one Configuration URL for each. Every URL must be reachable from the portal domain and must serve a valid content configuration.
 
-- Provide it adding more `Configuration URLs`. The URL must be accessible from the portal domain, and it must serve a valid content configuration
+## Where your local frontend appears and where it is loaded from
 
-### Service Provider Config
+To display your local frontend in the portal's development landscape, set the `entityType` of its node in your local `content-configuration.json`:
 
-The values in `Service Provider Config` field will be added to every Luigi node's context in the `serviceProviderConfig` field,
-below the example ot the outcome of setting this field on a Luigi node:
+- `global`: the node is shown in the global navigation.
+- `project`: the node is shown in the left-side navigation inside a project.
+
+If the node has no `urlTemplateParams.url`, the portal loads the frontend from the host that serves the configuration file, in the example above `http://localhost:4200`. Your locally running frontend gets a valid token, so you can test its integration with the other frontends hosted on the same portal.
+
+## Pass values to your local frontend with Service Provider Config
+
+The key/value pairs in the **Service Provider Config** field are added to every Luigi node's context, in its `serviceProviderConfig` field. For example, with `key1 = value1` and `key2 = value2`, a node looks like this:
 
 ```json
 {
@@ -44,35 +55,28 @@ below the example ot the outcome of setting this field on a Luigi node:
       "key1": "value1",
       "key2": "value2"
     }
-    // ... other luigi node context properties
+    // ... other Luigi node context properties
   }
-  // ... other luigi node properties
+  // ... other Luigi node properties
 }
 ```
 
-After setting the values and hitting the `Save` button the page will reload and the provided configurations will be read.
+After you choose **Save**, the page reloads and the portal reads the new values.
 
-### Defining and Providing your Content Configuration
+## Troubleshooting local micro frontend development
 
-To display your frontend in the OpenMFP Portal development landscape make that in your local `content-configuration.json`
-you have specified on the node `entityType`:
+### My local node is not shown in the portal
 
-- `global` to be displayed in the global navigation
-- `project` to be displayed in the left-side navigation inside a project
+- Check that the node's `entityType` in your `content-configuration.json` is set correctly (`global` or `project`).
+- Check that **Is Development Mode Active?** is on and that you chose **Save** after changing the settings.
+- Check that the Configuration URL returns your `content-configuration.json` when you open it in the browser.
 
-If you do not specify a `urlTemplateParams.url` inside the `content-configuration.json`, the frontend will be loaded from localhost
-where the configuration file is server (so in the example `http://localhost:4200`).
-Your application will retrieve a valid token, and you can test your integration with other frontends hosted on the same portal.
+### Screenshots
 
-With Angular, you need to:
+The user menu with **Settings**:
 
-1. Add a `content-configuration.json` file to your `assets` folder
-2. Run the server locally and make it serve on the `localhost:4200` port
-3. Go to the portal development instance
-4. Visit the sites where you frontend is usually shown (now the local running variant is shown)
+![The user menu with Profile, Settings and Sign out](./img/img_1.png)
 
-## Troubleshooting
+The **Local Development Mode** form:
 
-### My node is not shown
-
-- Did you make sure that the entity in the navigation node is set correctly?
+![The Local Development Mode form with the development mode toggle, Configuration URLs and Service Provider Config](./img/img_2.png)
