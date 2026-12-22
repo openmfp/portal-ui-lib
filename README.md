@@ -84,7 +84,7 @@ When you set up an Angular portal with `@openmfp/portal-ui-lib`, import `provide
 1. Call the `providePortal(portalOptions)` method inside the `providers` section of the application configuration. The method takes a `PortalOptions` object as an argument.
 2. List `providePortal(portalOptions)` after any app-specific routing providers (for example `provideRouter(appRoutes)`) in the `providers` array. This order is important.
 
-The result may look like this. `AnyRequiredModule` is a placeholder for the modules that your application requires:
+The result may look like the following example. `AnyRequiredModule` is a placeholder for the modules that your application requires:
 
 ```ts
 import { appRoutes } from './app/app-routes';
@@ -120,7 +120,7 @@ When you set up an Angular portal with `@openmfp/portal-ui-lib`, update the `ind
 - the `/luigi-core/luigi_horizon.css` styles,
 - the `<app-portal></app-portal>` HTML tag inside the HTML body.
 
-Below is an example:
+The following is an example `index.html` file:
 
 ```html
 <!DOCTYPE html>
@@ -142,13 +142,13 @@ Below is an example:
 
 ### Step 5 of setting up the portal: implement the custom services
 
-The `@openmfp/portal-ui-lib` library comes with a set of services that you can implement to customize the behavior of your Angular portal.
+When you set up an Angular portal with `@openmfp/portal-ui-lib`, you can implement custom services. The `@openmfp/portal-ui-lib` library comes with a set of services that you can implement to customize the behavior of your Angular portal.
 Visit the [Frontend configuration - Extended Guide](https://openmfp.org/documentation/extended-guide/frontend-configuration/)
 to get familiar with the configuration options and how to use them.
 
 ### Step 6 of setting up the portal: configure the proxy for /rest calls to portal-server-lib
 
-The `@openmfp/portal-ui-lib` frontend executes REST calls to `"/rest/**"` against a backend that runs with the library [portal-server-lib](https://github.com/openmfp/portal-server-lib?tab=readme-ov-file#portal-server-library).
+When you set up an Angular portal with `@openmfp/portal-ui-lib`, configure a proxy for the backend calls. The `@openmfp/portal-ui-lib` frontend executes REST calls to `"/rest/**"` against a backend that runs with the library [portal-server-lib](https://github.com/openmfp/portal-server-lib?tab=readme-ov-file#portal-server-library).
 For these calls to reach your backend, you need to provide a `proxy.config.json` file. Set `"target"` to the URL and port on which your portal-server-lib backend is running, for example `"target": "http://localhost:3000"`.
 
 ```json
@@ -188,7 +188,7 @@ Reference the `proxy.config.json` file in the `serve` section of the `angular.js
 
 After you have installed `@openmfp/portal-ui-lib` and configured `angular.json`, `main.ts`, `index.html` and `proxy.config.json`, you can check your integration with the library by running your local application:
 
-1. Run the local server part of the portal, which is built with portal-server-lib. Follow the instructions provided [here](https://github.com/openmfp/portal-server-lib?tab=readme-ov-file#portal-server-library).
+1. Run the local server part of the portal, which is built with portal-server-lib. Follow the instructions in the [portal-server-lib README](https://github.com/openmfp/portal-server-lib?tab=readme-ov-file#portal-server-library).
 2. Once the server is running, execute your UI start script, for example `ng serve --port 4300`.
 
 portal-server-lib expects the frontend on the default localhost port `4300`. If you use another port, set the environment variable `FRONTEND_PORT=<your port>` for the server and restart the server.
@@ -202,18 +202,18 @@ Follow our [local setup guide](./docs/readme-local-setup.md) for this task.
 ## Node.js and npm requirements for portal-ui-lib
 
 A portal built with `@openmfp/portal-ui-lib` requires an installation of Node.js and npm.
-Check the [package.json](package.json) for the required Node.js version and dependencies.
+Check the [package.json](package.json) of the portal-ui-lib repository for the required Node.js version and dependencies.
 
 ## Contributing to openMFP portal-ui-lib
 
-Refer to the [CONTRIBUTING.md](CONTRIBUTING.md) file in this repository for instructions on how to contribute to openMFP.
+Refer to the [CONTRIBUTING.md](CONTRIBUTING.md) file in the portal-ui-lib repository for instructions on how to contribute to openMFP.
 
 ## Code of Conduct for contributing to openMFP portal-ui-lib
 
-Refer to the [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) file in this repository for information on the expected Code of Conduct for contributing to openMFP.
+Refer to the [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) file in the portal-ui-lib repository for information on the expected Code of Conduct for contributing to openMFP.
 
 ## Licensing of openMFP portal-ui-lib
 
-Copyright 2025 SAP SE or an SAP affiliate company and openMFP contributors. Please see our [LICENSE](LICENSE) for copyright and license information. Detailed information including third-party components and their licensing/copyright information is available [via the REUSE tool](https://api.reuse.software/info/github.com/openmfp/portal-ui-lib).
+Copyright 2025 SAP SE or an SAP affiliate company and openMFP contributors. Please see our [LICENSE](LICENSE) for copyright and license information of portal-ui-lib. Detailed information including third-party components and their licensing/copyright information is available [via the REUSE tool](https://api.reuse.software/info/github.com/openmfp/portal-ui-lib).
 
 <p align="center"><img alt="Bundesministerium für Wirtschaft und Energie (BMWE)-EU funding logo" src="https://apeirora.eu/assets/img/BMWK-EU.png" width="400"/></p>
