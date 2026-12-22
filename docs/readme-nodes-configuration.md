@@ -1,21 +1,20 @@
-# Configuration
+# Configure micro frontend nodes in content-configuration.json for the portal
 
-This document shows you how to create the configuration `content-configuration.json` file for your application.
-It also describes the various parameters the file may contain.
-In general this file contains any [Luigi configuration](#luigi-standard-configuration-parameters) values but also and [portal specific configuration](portal-specific-configuration-parameters) values.
+This document shows you how to create the `content-configuration.json` configuration file for your micro frontend application in the portal. It also describes the parameters the file can contain.
+In general, this file contains [Luigi configuration](#luigi-standard-configuration-parameters-for-portal-nodes) values and also [portal specific configuration](#portal-specific-configuration-parameters-for-portal-nodes) values.
 
-## The Content Configuration File and Portal Extensions
+## Register the content-configuration.json file with the portal through an Extension
 
-To create a micro frontend that is displayed in the portal, you need to create a `content-configuration.json` configuration file that contains [Luigi](https://luigi-project.io/) and Portal configuration.
+To create a micro frontend that is displayed in the portal, you need to create a `content-configuration.json` configuration file. This file contains [Luigi](https://luigi-project.io/) configuration and Portal configuration.
 
-This file is picked up by the deployed portal server at runtime therefore the file needs to be reachable from the domain the portal server is deployed on.
-The registration to the portal happens through the portals Extension mechanism.
-Technically an Extension is a Custom Resource Definition of Kubernetes.
-It is a dedicated resource in the Kubernetes cluster and this resource contains the URL to the `content-configuration.json` file of your application.
+The deployed portal server picks up the `content-configuration.json` file at runtime. Therefore, the file must be reachable from the domain the portal server is deployed on.
+You register the micro frontend with the portal through the portal's Extension mechanism.
+Technically, an Extension is a Custom Resource Definition of Kubernetes.
+It is a dedicated resource in the Kubernetes cluster, and this resource contains the URL to the `content-configuration.json` file of your application.
 
-## The Content Configuration File Contents
+## Structure and example of the content-configuration.json file
 
-The `content-configuration.json` has the following structure:
+The `content-configuration.json` file of a portal micro frontend has the following structure:
 
 ```ts
 const contentConfiguration = {
@@ -76,7 +75,7 @@ const contentConfiguration = {
 };
 ```
 
-Here is another example with actual values:
+Here is another example of a `content-configuration.json` file with actual values:
 
 ```ts
 const contentConfiguration: ContentConfiguration = {
@@ -216,10 +215,10 @@ const contentConfiguration: ContentConfiguration = {
 };
 ```
 
-### Luigi Standard Configuration Parameters
+### Luigi Standard Configuration Parameters for portal nodes
 
-The `nodes` in the `content-configuration.json` are iterated and added to the frame navigation.
-Each one can contain the following Luigi navigation parameters:
+The portal iterates over the `nodes` in the `content-configuration.json` file and adds them to the frame navigation.
+Each node can contain the following Luigi navigation parameters:
 
 - [label](https://docs.luigi-project.io/docs/navigation-configuration/?section=label)
 - [pathSegment](https://docs.luigi-project.io/docs/navigation-configuration/?section=pathsegment)
@@ -233,21 +232,21 @@ Each one can contain the following Luigi navigation parameters:
 - [category](https://docs.luigi-project.io/docs/navigation-configuration/?section=category)
 - [visibleForFeatureToggles](https://docs.luigi-project.io/docs/navigation-parameters-reference?section=visibleforfeaturetoggles)
 
-The `userSettings` config allows to open a user settings dialog.
+The `userSettings` configuration in `content-configuration.json` allows you to open a user settings dialog.
 
-- `groups` contains different categories for user settings, e.g. Account, Theming, etc.
+- `groups` contains different categories for user settings, for example Account, Theming, and so on.
   For more information, read the [Luigi user settings documentation](https://docs.luigi-project.io/docs/user-settings).
 
-### Portal Specific Configuration Parameters
+### Portal Specific Configuration Parameters for portal nodes
 
-Further Portal specific parameters are supported on node level:
+In the `content-configuration.json` file, the portal supports the following additional Portal-specific parameters on node level:
 
-- **url** = [viewUrl](https://docs.luigi-project.io/docs/navigation-configuration/?section=viewurl) - it is recommended to use the **urlSuffix** property, so that all links are relative to the micro frontend and no absolute URLs are required.
+- **url** = [viewUrl](https://docs.luigi-project.io/docs/navigation-configuration/?section=viewurl) - it is recommended to use the **urlSuffix** property instead, so that all links are relative to the micro frontend and no absolute URLs are required.
 
 - **children** - contains child elements. The children nodes can have the following Luigi navigation parameters: **pathSegment**, **label**, **hideFromNav**, **icon**, **useHashRouting**, **virtualTree**, **urlSuffix** and **category**.
-  To build the viewUrl of the child node the **urlSuffix** property of the parent is used: `urlTemplateParams.url`+`node.urlSuffix`+`child.urlSuffix`.
+  To build the viewUrl of the child node, the **urlSuffix** property of the parent is used: `urlTemplateParams.url`+`node.urlSuffix`+`child.urlSuffix`.
 
-- **visibleForEntityContext** - allows to filter the nodes that are shown based on the [entity context](./readme-luigi-context.md#entity-context). Currently, the backend provides an entity context for the entities `project` and `component`. A node is shown, if the entity context provides all values as required by the filter, for this the [_.isMatch](https://lodash.com/docs/4.17.15#isMatch) function is used. The format of the filter is the following:
+- **visibleForEntityContext** - allows you to filter the nodes that are shown based on the [entity context](./readme-luigi-context.md#entity-context-information-about-the-current-entity-in-the-luigi-context). Currently, the backend provides an entity context for the entities `project` and `component`. A node is shown if the entity context provides all values required by the filter. For this, the [_.isMatch](https://lodash.com/docs/4.17.15#isMatch) function is used. The filter has the following format:
 
 ```json
 "visibleForEntityContext": {
@@ -262,44 +261,44 @@ Further Portal specific parameters are supported on node level:
 }
 ```
 
-- **visibleForContext** - allows to filter the nodes that are shown based on the [context](./readme-luigi-context.md). In this field, a [JMESPath](https://jmespath.org/specification.html) query can be defined. When it evaluates to `true`, the node will be shown.
+- **visibleForContext** - allows you to filter the nodes that are shown based on the [context](./readme-luigi-context.md). In this field, you can define a [JMESPath](https://jmespath.org/specification.html) query. When the query evaluates to `true`, the node is shown.
 
-- **configurationMissing** - allows to show a "configuration missing" page based on the [context](./readme-luigi-context.md). In this field, a [JMESPath](https://jmespath.org/specification.html) query can be defined. When it evaluates to `true`, the "configuration missing" page will be shown, otherwise the normal page.
+- **configurationMissing** - allows you to show a "configuration missing" page based on the [context](./readme-luigi-context.md). In this field, you can define a [JMESPath](https://jmespath.org/specification.html) query. When the query evaluates to `true`, the "configuration missing" page is shown; otherwise, the normal page is shown.
 
-- **networkVisibility** - if set to `internal`, the node is replaced by a "VPN needed" page when the user is not on the corporate network. See [the `no-vpn` web component](./readme-web-components-customizations.md#the-no-vpn-web-component).
+- **networkVisibility** - if set to `internal`, the node is replaced by a "VPN needed" page when the user is not on the corporate network. See [the `no-vpn` web component](./readme-web-components-customizations.md#the-no-vpn-web-component-for-luigi-nodes-with-networkvisibility-internal).
 
-- **configurationHint** - Allows to customise the "configuration missing" page with an extension specific hint.
+- **configurationHint** - allows you to customize the "configuration missing" page with an extension-specific hint.
 
-- **configurationLink** - Allows to customise the "configuration missing" page with an extension specific link.
+- **configurationLink** - allows you to customize the "configuration missing" page with an extension-specific link.
 
-- **urlSuffix** - if no URL property is defined, the **viewUrl** of the node is built as `urlTemplateParams.url`+`node.urlSuffix`. For most cases, it is recommended to skip the **urlTemplateParams.url** (see explanation below) to avoid absolute URLs in the `content-configuration.json`.
+- **urlSuffix** - if no URL property is defined, the **viewUrl** of the node is built as `urlTemplateParams.url`+`node.urlSuffix`. For most cases, it is recommended to omit **urlTemplateParams.url** to avoid absolute URLs in the `content-configuration.json` file. When **urlTemplateParams.url** is omitted, the host URL of the micro frontend is used as the base URL, as the following note explains.
 
   > NOTE: The **url** property in the **urlTemplateParams** defines the base URL of the micro frontend. If it is omitted,
   > the host URL of the micro frontend is taken. For example: When the `content-configuration.json` is loaded from `https://my.microfrontend.com/assets/content-configuration.json`, the **url** property will be `https://my.microfrontend.com/`. This allows you to omit the absolute URL in case your micro frontend will be served from different domains.
 
-- **requiredIFramePermissions** (optional) - allows to define required [feature policies](https://developer.mozilla.org/en-US/docs/Web/API/HTMLIFrameElement/featurePolicy) and sandbox permissions, they will be applied to the Iframe's `allow` and `sandbox` attributes. For single page application micro frontends, it is recommended to use **viewGroup** (see below) to specify them.
+- **requiredIFramePermissions** (optional) - allows you to define required [feature policies](https://developer.mozilla.org/en-US/docs/Web/API/HTMLIFrameElement/featurePolicy) and sandbox permissions. They are applied to the iframe's `allow` and `sandbox` attributes. For single page application micro frontends, it is recommended to specify them in the **requiredIFramePermissions** of the **viewGroup** object in `luigiConfigFragment.data` instead.
 
-- [viewGroup](https://docs.luigi-project.io/docs/navigation-parameters-reference/?section=viewgroup) - can have a **preloadSuffix** property which defines a **preloadUrl** that is added to the global **viewGroupSettings**. The URL is built as follows: `urlTemplateParams.url`+`viewGroup.urlSuffix`.
+- [viewGroup](https://docs.luigi-project.io/docs/navigation-parameters-reference/?section=viewgroup) - can have a **preloadSuffix** property, which defines a **preloadUrl** that is added to the global **viewGroupSettings**. The URL is built as follows: `urlTemplateParams.url`+`viewGroup.urlSuffix`. The **viewGroup** can also contain **requiredIFramePermissions** with `allow` and `sandbox` values for single page application micro frontends.
 
-- **showBreadcrumbs** - if set to `false`, a breadcrumbs header is not shown for this node
+- **showBreadcrumbs** - if set to `false`, a breadcrumbs header is not shown for this node.
 
 - **targetAppConfig** - defines the Portal configurations.
 
-- **texts** - defines the text dictionary for localization (i18n). The context with double curly braces (in the example above, this is the node label `"{{sample}}"`) defined in `content-configuration.json` will be replaced by the value of the dictionary.
+- **texts** - defines the text dictionary for localization (i18n). Text in double curly braces defined in `content-configuration.json` is replaced by the value of the dictionary. For example, the node label `"{{sample}}"` is replaced by the value of the `sample` key in the `textDictionary`.
 
-### Entity types
+### Entity types, defineEntity and slots for portal navigation nodes in content-configuration.json
 
-The following section explains Portal-specific parameters related to entity types:
+The following node parameters in the `content-configuration.json` file of a portal micro frontend relate to entity types:
 
-- **entityType** - defines the location within the Portal navigation tree under which this node will be added. Currently, there is an **entityType** predefined in Portal: "global". The **entityType** correlates with a particular route in Portal, so it defines the base route to which your micro frontends pathSegment is added.
-  - Example ("global"): If the [pathSegment](https://docs.luigi-project.io/docs/navigation-configuration/?section=pathsegment) of the child node is `overview` and **entityType** is `global`, the node is shown in Portal's global navigation and the resulting route will be `/overview`.
-  - Example ("project"): A project has a dynamic URL part. If the child **pathSegment** is "overview" and the **entityType** is "project", the URL will be `/project/123ProjectId/overview`.
+- **entityType** - defines the location within the Portal navigation tree under which this node is added. Currently, there is one **entityType** predefined in the Portal: "global". The **entityType** correlates with a particular route in the Portal, so it defines the base route to which your micro frontend's pathSegment is added.
+  - Example ("global"): If the [pathSegment](https://docs.luigi-project.io/docs/navigation-configuration/?section=pathsegment) of the child node is `overview` and **entityType** is `global`, the node is shown in the Portal's global navigation and the resulting route is `/overview`.
+  - Example ("project"): A project has a dynamic URL part. If the child **pathSegment** is "overview" and the **entityType** is "project", the URL is `/project/123ProjectId/overview`.
 
   > NOTE: The **projectId** is available in the Luigi context object and can be retrieved by the micro frontend using the [initListener](https://docs.luigi-project.io/docs/luigi-client-api/?section=addinitlistener) / [contextUpdateListener](https://docs.luigi-project.io/docs/luigi-client-api/?section=addcontextupdatelistener).
   > For example: `LuigiClient.addInitListener((context) => console.log(context.projectId))`.
 
-- **defineEntity** - defines a new **entityType** (see above section). Next to the mandatory **id**, additional properties can be specified to dynamically fetch additional micro frontends from the extension manager for a particular entity instance: **dynamicFetchId** specifies the ScopeType, **contextKey** defines the property key in the luigi context that holds the instance id, and **additionalContextKeys** allows specifying extra context keys to be included from Luigi context to the dynamic fetch context.
-  - Static example: - Static example:
+- **defineEntity** - defines a new **entityType**, that is, a new location in the Portal navigation tree under which other micro frontends can add their nodes by setting their **entityType** to it. Next to the mandatory **id**, you can specify additional properties to dynamically fetch additional micro frontends from the extension manager for a particular entity instance: **dynamicFetchId** specifies the ScopeType, **contextKey** defines the property key in the Luigi context that holds the instance id, and **additionalContextKeys** allows you to specify extra context keys from the Luigi context to be included in the dynamic fetch context.
+  - Static example:
 
     ```json
       "nodes": [{
@@ -313,49 +312,50 @@ The following section explains Portal-specific parameters related to entity type
       }]
     ```
 
-    In this configuration, a node is specified, which will be added under the **project** entity and itself defines a new entity named **custom**. Other micro frontends can add themselves under this node by specifying entityType **project.custom**.
+    In this configuration, a node is specified that is added under the **project** entity and itself defines a new entity named **custom**. Other micro frontends can add themselves under this node by specifying the entityType **project.custom**.
 
-    > NOTE: Nested entity type definitions can be referenced by concatenating all entity types (except the "special" entity type **global**) separated by a dot.
-    - Dynamic example:
+    > NOTE: Nested entity type definitions can be referenced by concatenating all entity types (except the "special" entity type **global**), separated by a dot.
 
-      ```json
-        "nodes": [{
-            "label": "{{sample}}",
-            "pathSegment": "sample",
-            "entityType": "project",
-            "urlSuffix": "/sample",
-            "children": [{
-                "pathSegment": ":someId",
-                "label": "Child Sample",
-                "urlSuffix": "/#sample-child/:someId",
-                "context": {
-                  "sampleInstanceId": ":someId",
-                },
-                "defineEntity": {
-                  "id": "sampleEntity",
-                  "contextKey": "sampleInstanceId",
-                  "dynamicFetchId": "sample",
-                  "additionalContextKeys": ["tenantId"]
-                }
-            }]
-        }]
-      ```
+  - Dynamic example:
 
-    Unlike the static example, here **dynamicFetchId** and **contextKey** are defined, so additional nodes will be fetched from the extension manager for this entity type. The **additionalContextKeys** property allows including extra context values (e.g., `tenantId`) in the dynamic fetch context alongside the main entity instance id.
+    ```json
+      "nodes": [{
+          "label": "{{sample}}",
+          "pathSegment": "sample",
+          "entityType": "project",
+          "urlSuffix": "/sample",
+          "children": [{
+              "pathSegment": ":someId",
+              "label": "Child Sample",
+              "urlSuffix": "/#sample-child/:someId",
+              "context": {
+                "sampleInstanceId": ":someId"
+              },
+              "defineEntity": {
+                "id": "sampleEntity",
+                "contextKey": "sampleInstanceId",
+                "dynamicFetchId": "sample",
+                "additionalContextKeys": ["tenantId"]
+              }
+          }]
+      }]
+    ```
 
-    For example, a route `/projects/123ProjectId/sample/123someId` will result in a request with the following data:
-    - Entity Type: `sample` - dynamicFetchId
+    Unlike the static example, the dynamic example defines **dynamicFetchId** and **contextKey**, so additional nodes are fetched from the extension manager for this entity type. The **additionalContextKeys** property allows you to include extra context values (for example, `tenantId`) in the dynamic fetch context alongside the main entity instance id.
+
+    For example, a route `/projects/123ProjectId/sample/123someId` results in a request with the following data:
+    - Entity Type: `sample` - the dynamicFetchId
     - Entity Id: `123sampleId` - this value is retrieved from the node **context** object, specified by the `contextKey` property.
     - Entity context information: `{ project: '123ProjectId', tenantId: '456tenantId' }` - Extension Type/Id pairs for all dynamic parent entities, including values from `additionalContextKeys`.
 
-      The extension manager will map these data to its according SCOPES and filters and return the relevant extension instances.
-      The retrieved nodes will then be added as children to the entity navigation node.
+    The extension manager maps this data to its corresponding SCOPES and filters and returns the relevant extension instances.
+    The retrieved nodes are then added as children to the entity navigation node.
 
-      You can additionally specify the following properties under `defineEntity`:
-      - `label`: The (localized) entity label
-      - `pluralLabel`: The (localized) entity plural label
+    You can additionally specify the following properties under `defineEntity`:
+    - `label`: The (localized) entity label
+    - `pluralLabel`: The (localized) entity plural label
 
-- **defineSlot** - a node defining an entity can provide a certain structure for it's direct child nodes by defining slot nodes, which have the **defineSlot** property set. If its value is an empty string, it means it is the default slot. Additionally, a category can be defined for a slot node, so all extension nodes assigned to that slot are part of that category.
+- **defineSlot** - a node that defines an entity can provide a structure for its direct child nodes by defining slot nodes, which have the **defineSlot** property set. If the value of **defineSlot** is an empty string, the slot is the default slot. Additionally, you can define a category for a slot node, so that all extension nodes assigned to that slot are part of that category.
 
   - Example:
 
@@ -382,39 +382,38 @@ The following section explains Portal-specific parameters related to entity type
       }]
     ```
 
-- **navSlot** - the id of the slot to which a navigation node should be added.
+- **navSlot** - the id of the slot (defined with **defineSlot**) to which a navigation node is added.
 
-- **order** - a number that is used for ordering the node within the entity child list or a particular slot, if defined. This property can also be applied to a category.
+- **order** - a number that is used for ordering the node within the entity child list or within a particular slot, if defined. This property can also be applied to a category.
 
   > NOTE: Nodes without a category are always sorted on top.
 
-### Title Resolver and Navigation Header
+### Title resolver and navigation header for portal nodes in content-configuration.json
 
-A title resolver configuration allows to fetch micro frontend specific data outside the micro frontend application. This data can then be used to show a dynamic navigation header.
+A title resolver configuration on a node in the `content-configuration.json` file allows the portal to fetch micro frontend specific data outside the micro frontend application. This data can then be used to show a dynamic navigation header.
 
 - **titleResolver** - basically a [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) configuration including a simple result processing to extract display title and image URL data. The configuration object has the following properties:
-  - **request** - the request configuration consists of a **url** property to fetch the data from, as well as optional **method**, **headers** and **body** properties (see corresponding parameters [here](https://developer.mozilla.org/en-US/docs/Web/API/fetch#parameters)).
-
+  - **request** - the request configuration consists of a **url** property to fetch the data from, as well as optional **method**, **headers** and **body** properties (see the corresponding parameters [here](https://developer.mozilla.org/en-US/docs/Web/API/fetch#parameters)).
   - **titlePropertyChain** - dot-separated property chain to the title string inside the result object
-  - **iconPropertyChain**- dot-separated property chain to the icon string inside the result object
+  - **iconPropertyChain** - dot-separated property chain to the icon string inside the result object
   - **fallbackTitle** - a string that is used as the title in case of a fetch error
   - **fallbackIcon** - a string that is used as the icon in case of a fetch error
-  - **prerenderFallback** - if set to true, the fallback icon and title are displayed while fetching the live values.
+  - **prerenderFallback** - if set to true, the fallback icon and title are displayed while the live values are fetched.
 
-  One can reference data in the current node context by using the syntax ${contextPropertyKey}, which will be replaced by it's value, e.g. to fetch values for a dynamic node or pass a token to the authorization header.
+  You can reference data in the current node context by using the syntax ${contextPropertyKey}, which is replaced by its value, for example to fetch values for a dynamic node or to pass a token to the authorization header.
 
-- **navHeader** - if defined at a node, a navigation header section is shown above the left-side navigation entries. There are two options how to define it:
-  - statically by setting **icon**, **label** and optionally **type** properties, where icon can be an url to an image or an identifier of an icon.
-  - dynamically by setting the **useTitleResolver** property to **titleResolver**.
+- **navHeader** - if defined on a node, a navigation header section is shown above the left-side navigation entries. There are two options to define it:
+  - statically, by setting the **icon**, **label** and optionally **type** properties, where **icon** can be a URL to an image or an identifier of an icon.
+  - dynamically, by setting the **useTitleResolver** property to **titleResolver**.
 
-### Feature toggles
+### Feature toggles for portal nodes in content-configuration.json
 
 Feature toggles are a way to mark new or experimental features, so they are hidden before they are ready for release.
 
 > **NOTE:** New features should always be hidden behind feature toggles until they are reviewed and stable.
 
-Luigi offers feature toggle functionality which can be added to your `content-configuration.json` file.
-To learn how to use feature toggles, see the "Use Feature Toggles in Luigi" section in this [document](https://docs.luigi-project.io/docs/advanced-scenarios/?section=expert-scenarios). After setting a feature toggle, you can restrict visibility of certain nodes/links on the left side navigation using the [visibleForFeatureToggles](https://docs.luigi-project.io/docs/navigation-parameters-reference/?section=visibleforfeaturetoggles) parameter, for example:
+Luigi offers feature toggle functionality, which you can add to your `content-configuration.json` file.
+To learn how to use feature toggles, see the "Use Feature Toggles in Luigi" section in this [document](https://docs.luigi-project.io/docs/advanced-scenarios/?section=expert-scenarios). After setting a feature toggle, you can restrict the visibility of certain nodes/links in the left-side navigation using the [visibleForFeatureToggles](https://docs.luigi-project.io/docs/navigation-parameters-reference/?section=visibleforfeaturetoggles) parameter, for example:
 
 ```json
 "nodes": [{
@@ -426,21 +425,22 @@ To learn how to use feature toggles, see the "Use Feature Toggles in Luigi" sect
     "visibleForFeatureToggles":["home"],
     "defineEntity" : {
       "id" : "home"
-    }]
+    }
+}]
 ```
 
 Once you set a feature toggle in the configuration, the respective feature is not visible by default.
-To make it visible one you can use Feature Toggles in settings, in order to enable this setting add env variable:
+To make it visible, enable the Feature Toggles user setting by setting the following environment variable:
 
 ```
   UI_OPTIONS='enableFeatureToggleSetting'
 ```
 
-After that you would be able to manage your future toggles easily through ui. Or alternatively you can activate feature by adding `?ft=<feature-toggle>` URL query parameter.
-For the example above, the query parameter would be `?ft=home`.
-You can enable multiple feature toggles by providing a comma-separated list of feature toggles for example `?ft=home,project,v1`.
+You can then manage your feature toggles in the UI. Alternatively, you can activate a feature by adding the `?ft=<feature-toggle>` URL query parameter.
+For the `home` feature toggle in the example above, the query parameter is `?ft=home`.
+You can enable multiple feature toggles by providing a comma-separated list of feature toggles, for example `?ft=home,project,v1`.
 
-To retrieve from within your micro frontend application, use the Luigi Client to [get a list of active feature toggles](https://docs.luigi-project.io/docs/luigi-client-api?section=getactivefeaturetoggles):
+To retrieve the active feature toggles from within your micro frontend application, use the Luigi Client to [get a list of active feature toggles](https://docs.luigi-project.io/docs/luigi-client-api?section=getactivefeaturetoggles):
 
 ```javascript
 if (LuigiClient.getActiveFeatureToggles().includes('FeatureToggle1')) {
@@ -448,13 +448,13 @@ if (LuigiClient.getActiveFeatureToggles().includes('FeatureToggle1')) {
 }
 ```
 
-## Additional Luigi features
+## Additional Luigi Client features for portal micro frontends
 
-If you need modals or alerts in your micro frontend, you must use the [Luigi Client APIs](https://docs.luigi-project.io/docs/luigi-client-api) to implement them in order to maintain a consistent user interface across Portal. Instead of being confined to the micro frontend area, these messages will be displayed as if they are a part of the bigger main application.
+If you need modals or alerts in your micro frontend, you must use the [Luigi Client APIs](https://docs.luigi-project.io/docs/luigi-client-api) to implement them in order to maintain a consistent user interface across the Portal. Instead of being confined to the micro frontend area, these messages are displayed as if they are part of the bigger main application.
 
-### Confirmation modal
+### Show a confirmation modal in a portal micro frontend with LuigiClient showConfirmationModal
 
-Luigi provides a modal element which can be used if you want to get a confirmation from the user before executing a certain operation. You must use Luigi's [showConfirmationModal](https://docs.luigi-project.io/docs/luigi-client-api/?section=showconfirmationmodal) function to add a modal to your micro frontend.
+Luigi provides a modal element that you can use if you want to get a confirmation from the user before executing a certain operation. To keep a consistent user interface across the Portal, you must use Luigi's [showConfirmationModal](https://docs.luigi-project.io/docs/luigi-client-api/?section=showconfirmationmodal) function to add a modal to your micro frontend.
 
 Example:
 
@@ -475,9 +475,9 @@ LuigiClient.uxManager()
   });
 ```
 
-### Alert
+### Show an alert in a portal micro frontend with LuigiClient showAlert
 
-Luigi allows you to configure an alert which can inform the user of an error or provide some other information. To add an alert to your micro frontend, use Luigi's [showAlert](https://docs.luigi-project.io/docs/luigi-client-api/?section=showalert) function.
+Luigi allows you to configure an alert that informs the user of an error or provides other information. To keep a consistent user interface across the Portal, use Luigi's [showAlert](https://docs.luigi-project.io/docs/luigi-client-api/?section=showalert) function to add an alert to your micro frontend.
 
 Example:
 
@@ -501,10 +501,40 @@ LuigiClient.uxManager()
   });
 ```
 
-### Localization (i18n)
+### Localization (i18n) of portal micro frontends and content-configuration.json texts
 
-fers the functions [getCurrentLocale](https://docs.luigi-project.io/docs/luigi-client-api/?section=getcurrentlocale) and [setCurrentLocale](https://docs.luigi-project.io/docs/luigi-client-api/?section=setcurrentlocale) for your micro frontend. It also offers the Portal-specific [**texts** parameter](#portal-specific-parameters
-Luigi of) used in the `content-configuration.json` [example](#configuration-file) above. This allows you to translate the side navigation / settings dialog entries.
+Luigi offers the functions [getCurrentLocale](https://docs.luigi-project.io/docs/luigi-client-api/?section=getcurrentlocale) and [setCurrentLocale](https://docs.luigi-project.io/docs/luigi-client-api/?section=setcurrentlocale) for your micro frontend. It also offers the Portal-specific [**texts** parameter](#portal-specific-configuration-parameters-for-portal-nodes) used in the `content-configuration.json` [example](#structure-and-example-of-the-content-configurationjson-file). This allows you to translate the side navigation and settings dialog entries.
+
+The **texts** parameter is an array of entries with a `locale` and a `textDictionary`. Text in double curly braces, such as the node label `{{sample}}`, is replaced by the value of the dictionary, here the value of the `sample` key in the `textDictionary`:
+
+```ts
+nodes: [
+  {
+    label: '{{sample}}',
+    pathSegment: 'sample',
+  },
+],
+texts: [
+  {
+    locale: '',
+    textDictionary: {
+      sample: 'Sample',
+    },
+  },
+  {
+    locale: 'en',
+    textDictionary: {
+      sample: 'Sample',
+    },
+  },
+  {
+    locale: 'de',
+    textDictionary: {
+      sample: 'Beispiel',
+    },
+  },
+],
+```
 
 If you are using [localization](https://docs.luigi-project.io/docs/i18n) and translating your page into different languages, you can also add a **{i18n.currentLocale}** parameter to the viewUrl part of your configuration:
 
@@ -517,19 +547,26 @@ If you are using [localization](https://docs.luigi-project.io/docs/i18n) and tra
   ...
 ```
 
-The **{i18n.currentLocale}** parameter will be replaced by the value of `LuigiI18N.getCurrentLocale()`, for example `https://example.com/en/microfrontend.html`
+The **{i18n.currentLocale}** parameter is replaced by the value of `LuigiI18N.getCurrentLocale()`, for example `https://example.com/en/microfrontend.html`.
 
-The i18n implementation itself should be developed using Angular i18n support. To find more information, see the [Angular documentation](https://angular.io/guide/i18n).
+The i18n implementation itself should be developed using Angular i18n support. For more information, see the [Angular documentation](https://angular.io/guide/i18n).
 
-### Intent-based navigation
+### Intent-based navigation between portal micro frontends
 
-Luigi allows you to navigate through micro frontends by using an intent-based navigation model which is inspired by the [SAP Fiori Launchpad intent-based navigation](https://help.sap.com/viewer/c0fe6b2660754f609482d4bfc5c619b1/1.18/en-US/745586a3468640d48b84ffe0e28fe473.html). This type of navigation removes the need to specify absolute paths to navigate between micro frontends. Rather than directly encoding the full absolute path to navigate to, app developers provide a semantic representation of the path.
+Luigi allows you to navigate through micro frontends by using an intent-based navigation model, which is inspired by the [SAP Fiori Launchpad intent-based navigation](https://help.sap.com/viewer/c0fe6b2660754f609482d4bfc5c619b1/1.18/en-US/745586a3468640d48b84ffe0e28fe473.html). This type of navigation removes the need to specify absolute paths to navigate between micro frontends. Rather than directly encoding the full absolute path to navigate to, app developers provide a semantic representation of the path.
 
-This semantic representation is then mapped to the actual path in the Luigi configuration intent mappings. In this way, you do not need to change the absolute path links in all of your micro frontends each time you change your project structure, therefore making handling of navigation links much more resilient to change.
+This semantic representation is then mapped to the actual path in the Luigi configuration intent mappings. In this way, you do not need to change the absolute path links in all of your micro frontends each time you change your project structure, which makes the handling of navigation links much more resilient to change.
 
-Example:
+To set up intent-based navigation in the `content-configuration.json` file, follow these steps:
 
-First, specify proper mappings in the `content-configuration.json` file of the target micro frontend under the field
+1. Define the `crossNavigation` inbounds in the `content-configuration.json` file of the target micro frontend.
+2. Add an IBN target to the nodes that use the inbounds.
+3. Define the parent entity that the nodes reference with their `entityType`.
+4. Navigate to the target micro frontends with LuigiClient `navigateToIntent` or `navigate`.
+
+#### Step 1 of setting up intent-based navigation: define crossNavigation inbounds in content-configuration.json
+
+Specify the mappings in the `content-configuration.json` file of the target micro frontend under the field
 `targetAppConfig['example.app'].crossNavigation.inbounds` as follows:
 
 ```javascript
@@ -539,11 +576,11 @@ First, specify proper mappings in the `content-configuration.json` file of the t
             "inbounds" : {
                 "someView1": {
                         "semanticObject": "Templates",
-                        "action": "view",
+                        "action": "view"
                 },
                 "someView2": {
                         "semanticObject": "Settings",
-                        "action": "view",
+                        "action": "view"
                 }
             }
         }
@@ -551,11 +588,13 @@ First, specify proper mappings in the `content-configuration.json` file of the t
   }
 ```
 
-The `inbounds` field defines the whole set of semantic representations that can be used in this `content-configuration` file.
-`someView1` and `someView2` represent IDs we use to distinguish different targets.
+The `inbounds` field defines the whole set of semantic representations that can be used in this `content-configuration.json` file.
+`someView1` and `someView2` are IDs that distinguish different targets.
 
-Next, define the node in the tree of the `content-configuration.json` file where you want to use intent-based navigation.
-In particular, in a use case where we use both `someView1` and `someView2`, the node representation would be as follows:
+#### Step 2 of setting up intent-based navigation: add an IBN target to nodes in content-configuration.json
+
+Define the nodes in the tree of the `content-configuration.json` file where you want to use intent-based navigation. Each node references an inbound ID from `targetAppConfig['example.app'].crossNavigation.inbounds` in a `target` of type `IBN`.
+In a use case that uses both `someView1` and `someView2`, the node representation is as follows:
 
 ```javascript
  "nodes": [
@@ -584,9 +623,9 @@ In particular, in a use case where we use both `someView1` and `someView2`, the 
 ]
 ```
 
-(Notice that the `entityType` of the node refers to the parent entity (i.e.: 'project'), from which we build the global path dynamically.)
+The `entityType` of the node refers to the parent entity (here: `project`), from which the global path is built dynamically.
 
-The resulting `content-configuration.json` would look as follows:
+The resulting `content-configuration.json` file for intent-based navigation looks as follows:
 
 ```ts
 const contentConfiguration: ContentConfiguration = {
@@ -651,13 +690,14 @@ const contentConfiguration: ContentConfiguration = {
 };
 ```
 
-(Notice how `someView1` and `someView2` are used only as IDs on node level, and are only defined in the `crossNavigation` section of the configuration.)
+`someView1` and `someView2` are used only as IDs on node level and are defined only in the `crossNavigation` section of the configuration.
 
-Links are then built using a semantic object and action which joined together represent a high level abstraction of the specific path. The path would be built as a concatenation of the global path of the parent entity joined with the node's own `pathSegment`.
+#### Step 3 of setting up intent-based navigation: define the parent entity of the IBN nodes
 
-Example:
-Using the scenario above, we specified `project` as reference entity.
-In case `project` is defined as follows, anywhere in the rest of the content-configuration's:
+Links are built using a semantic object and an action, which together represent a high-level abstraction of the specific path. The path is built as a concatenation of the global path of the parent entity and the node's own `pathSegment`.
+
+In the intent-based navigation example, the nodes with `entityType` `project` reference `project` as their parent entity.
+If `project` is defined as follows, anywhere else in the `content-configuration.json` files:
 
 ```javascript
 // rest of configuration is hidden for readability
@@ -679,13 +719,16 @@ In case `project` is defined as follows, anywhere in the rest of the content-con
 ...
 ```
 
-... then the resulting paths built with the intents we defined would be:
+... then the resulting paths built with the defined intents are:
 
-```javascript
-`/projects/:projectId/templates``/projects/:projectId/settings`;
+```
+/projects/:projectId/templates
+/projects/:projectId/settings
 ```
 
-Lastly, in order to navigate to either of these micro frontends using intents, all that is needed is to use the Luigi built-in functionality:
+#### Step 4 of setting up intent-based navigation: navigate with LuigiClient navigateToIntent
+
+To navigate to either of these micro frontends using intents, use the Luigi built-in functionality. To navigate to the templates micro frontend (inbound `someView1`, semantic object `Templates`, action `view`):
 
 ```javascript
 import LuigiClient from '@luigi-project/client';
@@ -698,7 +741,7 @@ LuigiClient.linkManager().navigateToIntent('Templates-view', {
 LuigiClient.linkManager().navigate('#?intent=Templates-view?projectId=pr2');
 ```
 
-To navigate to the settings micro frontend, you could use:
+To navigate to the settings micro frontend (inbound `someView2`, semantic object `Settings`, action `view`), you can use:
 
 ```javascript
 // alternative 1 -> the call internally resolves to a navigation to `/projects/:projectId/settings`
