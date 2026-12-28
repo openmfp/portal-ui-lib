@@ -237,6 +237,25 @@ The `userSettings` configuration in `content-configuration.json` allows you to o
 - `groups` contains different categories for user settings, for example Account, Theming, and so on.
   For more information, read the [Luigi user settings documentation](https://docs.luigi-project.io/docs/user-settings).
 
+#### Turn off the loading indicator for portal nodes whose page doesn't use Luigi Client
+
+Luigi covers a node's view with a loading indicator and hides it once the micro frontend has loaded, which Luigi learns from Luigi Client in the page.
+A page that doesn't use Luigi Client, such as an external website, never reports this, so it stays covered by the loading indicator.
+For such a node, turn the loading indicator off, as the [Luigi documentation](https://docs.luigi-project.io/docs/navigation-parameters-reference/?section=loadingindicatorenabled) recommends for iframes without Luigi Client:
+
+```json
+{
+  "pathSegment": "example",
+  "label": "Example",
+  "url": "https://example.com",
+  "loadingIndicator": {
+    "enabled": false
+  }
+}
+```
+
+Without the loading indicator, Luigi's [pageErrorHandler](https://docs.luigi-project.io/docs/navigation-parameters-reference/?section=pageerrorhandler) doesn't work for the node.
+
 ### Portal Specific Configuration Parameters for portal nodes
 
 In the `content-configuration.json` file, the portal supports the following additional Portal-specific parameters on node level:
