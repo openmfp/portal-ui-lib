@@ -108,7 +108,7 @@
     },
     "image-size": "npm:empty-npm-package@1.0.0",
     "nodemon": {
-      "minimatch": "11.0.26"
+      "minimatch": "11.0.27"
     },
     "vite": "8.4.6",
     "zod": "4.6.7"
